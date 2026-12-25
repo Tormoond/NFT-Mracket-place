@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -33,6 +34,19 @@ jobs:
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
+      # Доки в Settings → Pages вибрано гілку, GitHub сам публікує README.
+      # Чекаємо, поки він закінчить, щоб сайт ліг поверх
+      - name: Wait for the built-in Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            left=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA" \
+              --jq '[.workflow_runs[] | select(.path == "dynamic/pages/pages-build-deployment" and .status != "completed")] | length')
+            [ "$left" = "0" ] && break
+            sleep 5
+          done
 
       - name: Deploy
         id: deployment
