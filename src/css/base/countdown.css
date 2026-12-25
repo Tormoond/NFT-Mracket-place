@@ -1,0 +1,30 @@
+.countdown {
+  font: 400 12px / 1.1 var(--font-mono);
+}
+
+.countdown-label {
+  margin-bottom: 10px;
+}
+
+.countdown-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.countdown-row > div {
+  min-width: 52px;
+}
+
+.countdown-value {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 38px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.countdown-colon {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+}

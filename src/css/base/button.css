@@ -1,0 +1,66 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 0 48px;
+  background-color: var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--on-accent);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 250ms ease, border-color 250ms ease,
+    transform 250ms ease;
+}
+
+.button:hover {
+  background-color: var(--hover-color);
+  border-color: var(--hover-color);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button:focus-visible {
+  outline-color: var(--main);
+}
+
+.button-icon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+
+.button-outline {
+  background-color: transparent;
+  color: var(--main);
+}
+
+.button-outline .button-icon,
+.button-white .button-icon {
+  color: var(--accent);
+}
+
+.button-outline:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.button-outline:hover .button-icon {
+  color: inherit;
+}
+
+.button-white {
+  background-color: var(--main);
+  border-color: var(--main);
+  color: var(--background);
+}
+
+.button-white:hover {
+  background-color: var(--main-hover);
+  border-color: var(--main-hover);
+}

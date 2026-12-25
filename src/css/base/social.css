@@ -1,0 +1,21 @@
+.social-list {
+  display: flex;
+  margin-left: -6px;
+}
+
+.social-link {
+  display: block;
+  padding: 6px;
+  color: var(--muted);
+  transition: color 250ms ease;
+}
+
+.social-link:hover {
+  color: var(--main);
+}
+
+.social-icon {
+  display: block;
+  width: 32px;
+  height: 32px;
+}

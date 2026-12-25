@@ -1,0 +1,24 @@
+/* Ширина з макета: 315px на 375px, 690px на 834px, 1050px на 1280px */
+.container {
+  width: calc(100% - 60px);
+  margin: 0 auto;
+}
+
+/* Вузькі телефони */
+@media (max-width: 374px) {
+  .container {
+    width: calc(100% - 40px);
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: calc(100% - 144px);
+  }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    width: 1050px;
+  }
+}

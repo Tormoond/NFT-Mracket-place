@@ -1,0 +1,121 @@
+<svg class="how-it-works-image js-how-it-works-image" viewBox="0 0 250 250" width="250" height="250" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<!-- Файли пірнають у папку, а колекція вистрілює назад -->
+<defs>
+  <linearGradient id="folder-disc" gradientUnits="userSpaceOnUse" x1="49.9" y1="20.8" x2="208.9" y2="53.9">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--cards-color, #12313d)" />
+  </linearGradient>
+  <radialGradient id="folder-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(103.8 160.9) scale(119.6 103.7)">
+    <stop offset="0" stop-color="var(--accent, #ff8a4a)" stop-opacity="0.41" />
+    <stop offset="0.2" stop-color="var(--accent, #ff8a4a)" stop-opacity="0.35" />
+    <stop offset="0.4" stop-color="var(--accent, #ff8a4a)" stop-opacity="0.23" />
+    <stop offset="0.6" stop-color="var(--accent, #ff8a4a)" stop-opacity="0.1" />
+    <stop offset="0.8" stop-color="var(--accent, #ff8a4a)" stop-opacity="0.03" />
+    <stop offset="1" stop-color="var(--accent, #ff8a4a)" stop-opacity="0" />
+  </radialGradient>
+  <linearGradient id="folder-star" gradientUnits="userSpaceOnUse" x1="211.7" y1="49" x2="225" y2="59.5">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--main, #f7efdd)" />
+  </linearGradient>
+  <linearGradient id="folder-left" gradientUnits="userSpaceOnUse" x1="51.1" y1="204.3" x2="50.6" y2="217.6">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--main, #f7efdd)" />
+  </linearGradient>
+  <linearGradient id="folder-right" gradientUnits="userSpaceOnUse" x1="197.6" y1="177.8" x2="210.8" y2="177">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--main, #f7efdd)" />
+  </linearGradient>
+  <linearGradient id="folder-back" gradientUnits="userSpaceOnUse" x1="144.1" y1="148" x2="182.9" y2="240.8">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset=".417" stop-color="var(--teal, #2f8ca1)" stop-opacity="0" />
+  </linearGradient>
+  <linearGradient id="folder-music" gradientUnits="userSpaceOnUse" x1="155.4" y1="141.3" x2="88.8" y2="161.8">
+    <stop offset="0" stop-color="var(--accent, #ff8a4a)" />
+    <stop offset=".318" stop-color="var(--teal, #2f8ca1)" />
+  </linearGradient>
+  <linearGradient id="folder-note-1" gradientUnits="userSpaceOnUse" x1="145" y1="111.6" x2="152.3" y2="127.1">
+    <stop offset="0" stop-color="var(--cards-color, #12313d)" />
+    <stop offset="1" stop-color="var(--teal, #2f8ca1)" />
+  </linearGradient>
+  <linearGradient id="folder-note-2" gradientUnits="userSpaceOnUse" x1="171.1" y1="84.8" x2="177.6" y2="91.2">
+    <stop offset="0" stop-color="var(--cards-color, #12313d)" />
+    <stop offset="1" stop-color="var(--teal, #2f8ca1)" />
+  </linearGradient>
+  <linearGradient id="folder-note-3" gradientUnits="userSpaceOnUse" x1="158.5" y1="114.4" x2="165.9" y2="129.9">
+    <stop offset="0" stop-color="var(--cards-color, #12313d)" />
+    <stop offset="1" stop-color="var(--teal, #2f8ca1)" />
+  </linearGradient>
+  <linearGradient id="folder-note-4" gradientUnits="userSpaceOnUse" x1="184.7" y1="87.6" x2="191.2" y2="94">
+    <stop offset="0" stop-color="var(--cards-color, #12313d)" />
+    <stop offset="1" stop-color="var(--teal, #2f8ca1)" />
+  </linearGradient>
+  <linearGradient id="folder-note-5" gradientUnits="userSpaceOnUse" x1="168.1" y1="103.5" x2="167.8" y2="121.8">
+    <stop offset="0" stop-color="var(--cards-color, #12313d)" />
+    <stop offset="1" stop-color="var(--teal, #2f8ca1)" />
+  </linearGradient>
+  <linearGradient id="folder-note-6" gradientUnits="userSpaceOnUse" x1="165.1" y1="107.5" x2="164.9" y2="125.8">
+    <stop offset="0" stop-color="var(--cards-color, #12313d)" />
+    <stop offset="1" stop-color="var(--teal, #2f8ca1)" />
+  </linearGradient>
+  <linearGradient id="folder-photo" gradientUnits="userSpaceOnUse" x1="123.7" y1="58.8" x2="135.5" y2="97.2">
+    <stop offset="0" stop-color="var(--accent, #ff8a4a)" />
+    <stop offset="1" stop-color="var(--teal, #2f8ca1)" />
+  </linearGradient>
+  <linearGradient id="folder-hills" gradientUnits="userSpaceOnUse" x1="115.4" y1="123.2" x2="102.6" y2="76">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--main, #f7efdd)" />
+  </linearGradient>
+  <linearGradient id="folder-front" gradientUnits="userSpaceOnUse" x1="137" y1="183.7" x2="88.2" y2="59.4">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset=".667" stop-color="var(--main, #f7efdd)" />
+  </linearGradient>
+
+</defs>
+<circle cx="125" cy="125" r="104.2" fill="url(#folder-disc)" />
+<ellipse class="how-it-works-glow" cx="103.8" cy="160.9" rx="119.6" ry="103.7" fill="url(#folder-glow)" />
+<circle class="how-it-works-progress" cx="125" cy="125" r="113" pathLength="1" transform="rotate(-90 125 125)" stroke="var(--accent, #ff8a4a)" stroke-width="3.5" stroke-linecap="round" />
+<g class="how-it-works-orbit">
+<path d="M75.27 46.72a3.16 3.16 0 1 0 0-6.31 3.16 3.16 0 0 0 0 6.31m0 2.37a5.52 5.52 0 1 0 0-11.05 5.52 5.52 0 0 0 0 11.05" fill="var(--main, #f7efdd)" fill-rule="evenodd" />
+<path d="M46.28 179.87a3.16 3.16 0 1 0 0-6.3 3.16 3.16 0 0 0 0 6.3m0 2.37a5.52 5.52 0 1 0 0-11.05 5.52 5.52 0 0 0 0 11.05" fill="var(--main, #f7efdd)" fill-rule="evenodd" />
+<path d="M204.8 91.1a3.16 3.16 0 1 0 0-6.3 3.16 3.16 0 0 0 0 6.3m0 2.37a5.52 5.52 0 1 0 0-11.04 5.52 5.52 0 0 0 0 11.04" fill="var(--main, #f7efdd)" fill-rule="evenodd" />
+<path d="M39.3 47.27c.24-.96 1.6-.96 1.84 0l.78 3.24c.08.34.35.61.7.7l3.23.77c.96.24.96 1.6 0 1.84l-3.24.78a1 1 0 0 0-.7.7l-.77 3.23c-.24.96-1.6.96-1.84 0l-.78-3.24a1 1 0 0 0-.7-.7l-3.23-.77c-.96-.24-.96-1.6 0-1.84l3.24-.78a1 1 0 0 0 .7-.7z" fill="var(--main, #f7efdd)" />
+<path d="M207.7 46.73c.25-1.05 1.75-1.05 2 0l.86 3.55c.09.38.38.67.76.76l3.55.86c1.05.25 1.05 1.75 0 2l-3.55.86c-.38.1-.67.39-.76.76l-.86 3.55c-.25 1.05-1.75 1.05-2 0l-.86-3.55a1 1 0 0 0-.77-.76l-3.54-.86c-1.06-.25-1.06-1.75 0-2l3.54-.86c.38-.09.68-.38.77-.76z" fill="url(#folder-star)" />
+<path d="M49.85 200.4c1.2-.2 2.15.98 1.72 2.12l-2.92 7.66a1.58 1.58 0 0 1-2.7.43l-5.17-6.37a1.58 1.58 0 0 1 .97-2.55z" fill="url(#folder-left)" />
+<path d="M193.82 179.36a1.58 1.58 0 0 1 1.96-1.92l7.89 2.22c1.17.33 1.54 1.8.67 2.65l-5.86 5.73c-.87.85-2.33.44-2.63-.74z" fill="url(#folder-right)" />
+</g>
+<g class="how-it-works-confetti">
+<g transform="translate(120 118) scale(1.35)"><path class="how-it-works-bit" d="M0-4.6 4 2.3-4 2.3Z" fill="var(--main, #f7efdd)" /></g>
+<g transform="translate(120 118) scale(1.35)"><path class="how-it-works-bit" d="M0-3.6a3.6 3.6 0 1 0 .01 0Z" fill="var(--accent, #ff8a4a)" /></g>
+<g transform="translate(120 118) scale(1.35)"><path class="how-it-works-bit" d="M0-6 1.5-1.5 6 0 1.5 1.5 0 6-1.5 1.5-6 0-1.5-1.5Z" fill="var(--main, #f7efdd)" /></g>
+<g transform="translate(120 118) scale(1.35)"><path class="how-it-works-bit" d="M0-3.6a3.6 3.6 0 1 0 .01 0Z" fill="var(--teal, #2f8ca1)" /></g>
+<g transform="translate(120 118) scale(1.35)"><path class="how-it-works-bit" d="M0-4.6 4 2.3-4 2.3Z" fill="var(--accent, #ff8a4a)" /></g>
+</g>
+<g class="how-it-works-float">
+<g class="how-it-works-folder">
+<path d="m165.32 139.37-70.34-25.6a10.4 10.4 0 0 0-13.31 6.2l-16.6 45.63a10.4 10.4 0 0 0 6.2 13.3l70.34 25.6a10.4 10.4 0 0 0 13.31-6.2l16.6-45.62a10.4 10.4 0 0 0-6.2-13.31" fill="url(#folder-back)" />
+</g>
+<g class="how-it-works-music">
+<path d="m162.46 153.5 20.78-29.93a10.4 10.4 0 0 0-2.61-14.45L150.7 88.34a10.4 10.4 0 0 0-14.46 2.6l-20.77 29.93a10.4 10.4 0 0 0 2.6 14.46L148 156.11a10.4 10.4 0 0 0 14.46-2.61" fill="url(#folder-music)" />
+<g class="how-it-works-notes">
+<path d="M138.8 129.68a3.9 3.9 0 1 1-6.32-4.58 3.9 3.9 0 0 1 6.33 4.58" fill="url(#folder-note-1)" />
+<path d="m150.37 113.73-2.42-1.76-11.54 15.92 2.41 1.76z" fill="url(#folder-note-2)" />
+<path d="M152.4 132.5a3.9 3.9 0 1 1-6.34-4.57 3.9 3.9 0 0 1 6.33 4.58" fill="url(#folder-note-3)" />
+<path d="m163.98 116.54-2.42-1.75-11.54 15.92 2.42 1.75z" fill="url(#folder-note-4)" />
+<path d="m163.95 116.58-17.53-2.48 1.54-2.13 17.52 2.5z" fill="url(#folder-note-5)" />
+<path d="m161.04 120.6-17.53-2.49 1.53-2.13 17.54 2.5z" fill="url(#folder-note-6)" />
+</g>
+</g>
+<g class="how-it-works-photo">
+<path d="m147.08 87.26-6.09-28.2a10.4 10.4 0 0 0-12.34-7.95l-36.86 7.95a10.4 10.4 0 0 0-7.97 12.35l6.09 28.19a10.4 10.4 0 0 0 12.34 7.96l36.86-7.96a10.4 10.4 0 0 0 7.97-12.34" fill="url(#folder-photo)" />
+<path class="how-it-works-sun" d="M97.69 76.79a4.5 4.5 0 1 0-.15-9.02 4.5 4.5 0 0 0 .15 9.02" fill="var(--main, #f7efdd)" opacity="0.9" />
+<path d="m146.6 84.36-20.67-16.6-7.99 15.76-8.41-4.86-11.63 16.2-8.73 1.88.42 1.95a12 12 0 0 0 14.27 9.2l33.94-7.32A12 12 0 0 0 147 86.3l-.41-1.94" fill="url(#folder-hills)" />
+</g>
+<g class="how-it-works-folder">
+<path d="M153.83 196.63a10.4 10.4 0 0 1-13.66 7.36l-70.2-25.56a10.4 10.4 0 0 1-6.55-12.16l9.97-41.9A10.4 10.4 0 0 1 87.05 117l70.2 25.55a10.4 10.4 0 0 1 6.55 12.16z" fill="url(#folder-front)" />
+</g>
+</g>
+<g class="how-it-works-tune">
+<g transform="translate(166 96)"><path class="how-it-works-note" d="M-1.2 6.2a3.3 2.6-20 1 1-6.2 2.2 3.3 2.6-20 0 1 4.3-3.4V-7.4l7.6 2.2v4.4L-1.2-2.4Z" fill="var(--main, #f7efdd)" /></g>
+<g transform="translate(180 108)"><path class="how-it-works-note" d="M-1.2 6.2a3.3 2.6-20 1 1-6.2 2.2 3.3 2.6-20 0 1 4.3-3.4V-7.4l7.6 2.2v4.4L-1.2-2.4Z" fill="var(--main, #f7efdd)" /></g>
+</g>
+</svg>

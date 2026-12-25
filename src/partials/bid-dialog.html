@@ -1,0 +1,45 @@
+<dialog class="bid-dialog js-bid-dialog" aria-labelledby="bid-dialog-title">
+  <div class="bid-dialog-body">
+    <button
+      class="bid-dialog-close js-close-bid"
+      type="button"
+      aria-label="Close"
+    >
+      <svg class="header-icon" aria-hidden="true">
+        <use href="./img/icons.svg#icon-close"></use>
+      </svg>
+    </button>
+    <h2 class="bid-dialog-title js-bid-title" id="bid-dialog-title"></h2>
+    <p>
+      Highest bid: <span class="bid-dialog-price js-nft-highest-bid"></span>
+    </p>
+    <form class="bid-dialog-form js-bid-form" novalidate>
+      <label class="bid-dialog-label" for="bid-amount">Your bid, wETH</label>
+      <input
+        class="bid-dialog-input"
+        id="bid-amount"
+        autofocus
+        name="amount"
+        type="text"
+        inputmode="decimal"
+        autocomplete="off"
+        aria-describedby="bid-amount-error"
+      />
+      <p
+        class="field-error js-bid-error"
+        id="bid-amount-error"
+        role="alert"
+      ></p>
+      <button class="button bid-dialog-button" type="submit">Place Bid</button>
+      <p class="bid-dialog-note">
+        This is a demo. No transaction is sent to your wallet.
+      </p>
+    </form>
+    <div class="bid-dialog-connect js-bid-connect">
+      <p>Connect a wallet first, then come back to place your bid.</p>
+      <a class="button bid-dialog-button" href="./connect-wallet.html"
+        >Connect a wallet</a
+      >
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,312 @@
+.hero-section {
+  --cover: 0; /* 0 — hero відкритий, 1 — повністю накритий наступною секцією */
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* Закріплення вмикає hero-cover-animation.js. Високий hero спершу
+   прокручується до свого низу і лише потім зупиняється. */
+.hero-section.is-pinned {
+  position: sticky;
+  top: min(0px, calc(100vh - var(--hero-height)));
+  top: min(0px, calc(100svh - var(--hero-height)));
+}
+
+/* Тло: петролеве сяйво, відблиск світанку та зорі */
+.hero-section::before,
+.hero-section::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-section::before {
+  inset: -30%;
+  background: radial-gradient(
+      circle at 66% 44%,
+      color-mix(in srgb, var(--glow) 62%, transparent),
+      transparent 34%
+    ),
+    radial-gradient(
+      circle at 26% 74%,
+      color-mix(in srgb, var(--accent) 15%, transparent),
+      transparent 26%
+    );
+}
+
+.hero-section::after {
+  inset: 0;
+  background-image: radial-gradient(var(--main) 1px, transparent 1.6px),
+    radial-gradient(var(--accent-light) 1.2px, transparent 1.9px),
+    radial-gradient(var(--soft) 0.8px, transparent 1.4px);
+  background-position: 20px 30px, 110px 90px, 60px 140px;
+  background-size: 190px 170px, 260px 230px, 130px 210px;
+  opacity: 0.35;
+}
+
+.hero-container {
+  display: grid;
+  padding: 40px 0;
+}
+
+.hero-title {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hero-section.is-pinned .hero-container {
+  opacity: calc(1 - var(--cover) * 0.75);
+  transform: scale(calc(1 - var(--cover) * 0.1));
+}
+
+.hero-text {
+  margin-top: 10px;
+}
+
+.hero-card {
+  position: relative;
+  isolation: isolate;
+  margin-top: 40px;
+  background-color: var(--cards-color);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.hero-cover {
+  position: relative;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.hero-image {
+  width: 100%;
+  aspect-ratio: 315 / 206;
+  object-fit: cover;
+  border-radius: inherit;
+  transition: opacity 600ms ease;
+}
+
+/* Полотно зі сценою hero-scene.js. Воно більше за фото, щоб пелюстки могли
+   вилітати за рамку, і лежить під текстом картки. */
+.hero-scene {
+  --bleed: 64px;
+  position: absolute;
+  top: calc(var(--bleed) * -1);
+  left: calc(var(--bleed) * -1);
+  z-index: -1;
+  width: calc(100% + var(--bleed) * 2);
+  height: calc(100% + var(--bleed) * 2);
+  pointer-events: none;
+}
+
+.hero-cover.is-live .hero-image {
+  opacity: 0;
+}
+
+.hero-cover:not(.is-live) .hero-scene {
+  visibility: hidden;
+}
+
+@media print {
+  .hero-cover.is-live .hero-image {
+    opacity: 1;
+  }
+}
+
+.hero-card-body {
+  padding: 20px;
+}
+
+.hero-card-title {
+  margin-bottom: 10px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.hero-button,
+.hero-stats {
+  margin-top: 40px;
+}
+
+@media (min-width: 768px) {
+  .hero-container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    column-gap: 30px;
+    padding: 80px 0 40px;
+  }
+
+  .hero-title {
+    font-size: 38px;
+    line-height: 1.2;
+  }
+
+  .hero-text,
+  .hero-button,
+  .hero-stats {
+    margin-top: 20px;
+  }
+
+  .hero-card {
+    grid-area: 1 / 2 / 5 / 3;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .hero-image {
+    aspect-ratio: 330 / 221;
+  }
+
+  .hero-button {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 1280px) {
+  .hero-container {
+    padding: 80px 0;
+  }
+
+  .hero-title {
+    font-size: 67px;
+    line-height: 1.1;
+  }
+
+  .hero-image {
+    aspect-ratio: 510 / 401;
+  }
+
+  .hero-button,
+  .hero-stats {
+    margin-top: 30px;
+  }
+}
+
+.hero-title .word-inner {
+  animation: hero-word-in 900ms var(--ease-out) backwards;
+}
+
+.hero-title .word:nth-child(2) .word-inner {
+  animation-delay: 70ms;
+}
+
+.hero-title .word:nth-child(3) .word-inner {
+  animation-delay: 140ms;
+}
+
+.hero-title .word:nth-child(4) .word-inner {
+  animation-delay: 210ms;
+}
+
+.hero-title .word:nth-child(5) .word-inner {
+  animation-delay: 280ms;
+}
+
+.hero-title .word:nth-child(6) .word-inner {
+  animation-delay: 350ms;
+}
+
+.hero-text,
+.hero-button,
+.hero-stats {
+  animation: text-in 800ms 300ms var(--ease-out) backwards;
+}
+
+.hero-button {
+  animation-delay: 420ms;
+}
+
+.hero-stats {
+  animation-delay: 540ms;
+}
+
+/* Одна анімація transform на елемент: тоді її виконує відеокарта,
+   а не головний потік */
+.hero-card {
+  animation: hero-card-in 1100ms var(--ease-out) backwards;
+}
+
+/* Немає ні WebGL, ні запису сцени: фото повільно наближається */
+.hero-cover.is-drifting {
+  overflow: hidden;
+}
+
+.hero-cover.is-drifting .hero-image {
+  animation: hero-image-drift 14s ease-in-out infinite alternate;
+}
+
+.hero-section::before {
+  animation: hero-glow 14s ease-in-out infinite alternate;
+}
+
+.hero-section::after {
+  animation: hero-stars 4s ease-in-out infinite alternate;
+}
+
+/* Накритий hero не витрачає ресурси на анімацію */
+.hero-section.is-covered,
+.hero-section.is-covered *,
+.hero-section.is-covered::before,
+.hero-section.is-covered::after {
+  animation-play-state: paused;
+}
+
+@keyframes hero-word-in {
+  from {
+    transform: translateY(1.3em) rotate(6deg);
+  }
+}
+
+@keyframes hero-card-in {
+  from {
+    transform: translateY(60px) rotate(4deg);
+  }
+}
+
+@keyframes hero-image-drift {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: scale(1.14) translate(-6px, 6px);
+  }
+}
+
+@keyframes hero-glow {
+  from {
+    transform: translate(-4%, -3%);
+  }
+
+  to {
+    transform: translate(5%, 4%) scale(1.12);
+  }
+}
+
+@keyframes hero-stars {
+  to {
+    opacity: 0.75;
+  }
+}
+
+/* Шапка головної м'яко переходить у сяйво hero, без різкої межі */
+.header:has(+ main .hero-section)::before {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 36px;
+  background: linear-gradient(
+    var(--background),
+    color-mix(in srgb, var(--background) 55%, transparent) 45%,
+    transparent
+  );
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .header:has(+ main .hero-section)::before {
+    height: 80px;
+  }
+}

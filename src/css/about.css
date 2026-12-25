@@ -1,0 +1,9 @@
+.about-title {
+  font-size: 28px;
+}
+
+@media (min-width: 768px) {
+  .about-title {
+    font-size: 36px;
+  }
+}

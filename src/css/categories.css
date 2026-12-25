@@ -1,0 +1,76 @@
+.categories-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.categories-link {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--cards-color);
+  border-radius: var(--radius);
+  transition: transform 300ms ease;
+}
+
+/* Підйом лише там, де є курсор; на дотику картка трохи стискається */
+@media (hover: hover) {
+  .categories-link:hover {
+    transform: translateY(-6px);
+  }
+}
+
+@media (hover: none) {
+  .categories-link:active {
+    transform: scale(0.98);
+  }
+}
+
+.categories-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 148 / 142;
+}
+
+.categories-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.categories-icon {
+  position: absolute;
+  inset: 0;
+  width: 80px;
+  height: 80px;
+  margin: auto;
+}
+
+.categories-name {
+  display: block;
+  padding: 20px 20px 25px;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .categories-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .categories-cover {
+    aspect-ratio: 1;
+  }
+
+  .categories-icon {
+    width: 100px;
+    height: 100px;
+  }
+
+  .categories-name {
+    padding: 20px 30px 25px;
+    font-size: 22px;
+  }
+}

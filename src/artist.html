@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Artist profile, created and owned NFTs."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Artist | NFT Marketplace" />
+    <meta
+      property="og:description"
+      content="Artist profile, created and owned NFTs."
+    />
+    <load src="partials/head-links.html" />
+    <title>Artist | NFT Marketplace</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <load src="partials/header.html" />
+
+    <main id="main">
+      <div class="js-page-content js-artist-page">
+        <load src="partials/artist-profile.html" />
+        <load src="partials/artist-works.html" />
+      </div>
+      <div class="js-not-found" hidden>
+        <load src="partials/not-found.html" />
+      </div>
+    </main>
+
+    <load src="partials/footer.html" />
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

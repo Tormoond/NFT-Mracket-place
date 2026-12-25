@@ -1,0 +1,289 @@
+.premium-section {
+  position: relative;
+  isolation: isolate;
+  padding: 40px 0 80px;
+  overflow: clip;
+}
+
+.premium-text {
+  margin-top: 10px;
+}
+
+.premium-list {
+  display: grid;
+  gap: 90px;
+  margin-top: 70px;
+}
+
+/* Список заповнює JS: до того тримаємо місце, щоб футер не стрибав */
+.premium-list:empty {
+  min-height: 100vh;
+}
+
+.premium-list .premium-item {
+  position: relative;
+  display: grid;
+  gap: 40px;
+}
+
+/* Кожна робота підсвічує сторінку власними кольорами */
+.premium-list .premium-item::before {
+  content: '';
+  position: absolute;
+  inset: -40% calc(50% - 50vw);
+  z-index: -1;
+  background: radial-gradient(
+      45% 38% at var(--card-side, 50%) 44%,
+      color-mix(in srgb, var(--tone) 26%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      40% 34% at calc(100% - var(--card-side, 50%)) 62%,
+      color-mix(in srgb, var(--tone-2) 16%, transparent),
+      transparent
+    );
+  pointer-events: none;
+}
+
+.premium-list .premium-image {
+  aspect-ratio: 510 / 401;
+}
+
+.premium-number {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: color-mix(in srgb, var(--tone) 70%, white);
+  font: 400 16px / 1.4 var(--font-mono);
+}
+
+/* Іконка малює себе сама, коли рядок з'являється на екрані */
+.premium-emblem {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  stroke-dasharray: 1 1.02;
+  transition: stroke-dashoffset 1800ms ease-in-out;
+}
+
+.premium-emblem.is-waiting {
+  stroke-dashoffset: 1.01;
+}
+
+.premium-tagline {
+  margin-top: 20px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.premium-description {
+  margin-top: 16px;
+  color: var(--soft);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.premium-prices {
+  display: flex;
+  gap: 40px;
+  margin-top: 26px;
+  font-family: var(--font-mono);
+}
+
+.premium-prices dt {
+  margin-bottom: 6px;
+  color: var(--soft);
+  font-size: 12px;
+}
+
+.premium-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.premium-tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 1px solid color-mix(in srgb, var(--tone) 45%, transparent);
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: background-color 250ms ease;
+}
+
+.premium-tag:hover {
+  background-color: color-mix(in srgb, var(--tone) 22%, transparent);
+}
+
+.premium-button {
+  margin-top: 30px;
+  background-color: var(--tone);
+  border-color: var(--tone);
+  color: var(--on-tone);
+}
+
+.premium-button:hover {
+  background-color: color-mix(in srgb, var(--tone) 78%, white);
+  border-color: transparent;
+}
+
+@media (min-width: 768px) {
+  .premium-section {
+    padding: 60px 0 120px;
+  }
+
+  .premium-list {
+    gap: 130px;
+    margin-top: 90px;
+  }
+
+  /* Шаховий порядок: непарна картка праворуч, парна ліворуч */
+  .premium-list .premium-item {
+    --card-side: 26%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    align-items: center;
+  }
+
+  .premium-list .premium-item:nth-child(odd) {
+    --card-side: 74%;
+  }
+
+  .premium-list .premium-item:nth-child(odd) .premium-card {
+    order: 1;
+  }
+
+  .premium-info {
+    padding-left: 24px;
+  }
+
+  .premium-item:nth-child(odd) .premium-info {
+    padding: 0 24px 0 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .premium-section {
+    padding: 80px 0 160px;
+  }
+
+  .premium-list {
+    gap: 170px;
+    margin-top: 120px;
+  }
+
+  .premium-list .premium-scene {
+    --bleed: 64px;
+  }
+
+  .premium-list .premium-cryptocity {
+    --cut: 32px;
+  }
+
+  .premium-info {
+    padding-left: 60px;
+  }
+
+  .premium-item:nth-child(odd) .premium-info {
+    padding: 0 60px 0 0;
+  }
+
+  .premium-emblem {
+    width: 72px;
+    height: 72px;
+  }
+
+  .premium-tagline {
+    margin-top: 26px;
+    font-size: 38px;
+    line-height: 1.2;
+  }
+
+  .premium-description {
+    font-size: 18px;
+  }
+}
+
+/* ---------- Власні риси опису ---------- */
+/* CryptoCity: колірний зсув, як на збитому екрані */
+.premium-cryptocity .premium-tagline {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  text-shadow: 2px 0 color-mix(in srgb, var(--tone) 75%, transparent),
+    -2px 0 color-mix(in srgb, var(--tone-2) 75%, transparent);
+}
+
+.premium-cryptocity .premium-button {
+  border-radius: 0;
+  clip-path: polygon(
+    14px 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    0 100%,
+    0 14px
+  );
+}
+
+.premium-cryptocity .premium-button:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--on-tone);
+}
+
+/* Space Tales: слова в бульбашці, хвостик показує на картку */
+.premium-space-tales .premium-tagline {
+  position: relative;
+  padding: 20px 26px;
+  background-color: var(--paper);
+  border-radius: 30px;
+  color: var(--ink);
+}
+
+.premium-space-tales .premium-tagline::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  left: 60px;
+  width: 26px;
+  height: 22px;
+  background-color: var(--paper);
+  clip-path: polygon(0 100%, 100% 100%, 85% 0);
+}
+
+.premium-space-tales .premium-button {
+  border: 3px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 6px 6px 0 var(--paper);
+}
+
+@media (min-width: 768px) {
+  .premium-space-tales .premium-tagline::after {
+    top: auto;
+    right: -24px;
+    bottom: 26px;
+    left: auto;
+    width: 28px;
+    height: 24px;
+    clip-path: polygon(0 0, 0 100%, 100% 100%);
+  }
+}
+
+.premium-space-tales .premium-tagline:not(.is-waiting) {
+  animation: bubble-in 600ms var(--ease-out);
+}
+
+@keyframes bubble-in {
+  from {
+    transform: scale(0.8) rotate(-3deg);
+  }
+}
+
+/* Lilac Citadel: арка й на кнопці */
+.premium-lilac-citadel .premium-button {
+  border-radius: 30px 30px 10px 10px;
+}

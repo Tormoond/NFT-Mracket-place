@@ -1,0 +1,85 @@
+<section class="split-section js-connect-wallet" id="connect-wallet">
+  <picture class="split-cover">
+    <source
+      media="(min-width: 768px)"
+      srcset="./img/connect-wallet/connect-wallet-desktop-dawn.webp"
+    />
+    <img
+      class="split-image"
+      src="./img/connect-wallet/connect-wallet-mobile-dawn.webp"
+      alt=""
+      width="750"
+      height="464"
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="split-content">
+    <div class="js-wallet-options">
+      <h1 class="split-title">Connect Wallet</h1>
+      <p class="split-text lead">
+        Choose a wallet you want to connect. There are several wallet providers.
+      </p>
+      <div class="split-buttons">
+        <button
+          class="connect-wallet-option"
+          type="button"
+          data-wallet="metamask"
+          data-name="Metamask"
+          data-install="https://metamask.io/download/"
+        >
+          <img
+            class="connect-wallet-logo"
+            src="./img/connect-wallet/metamask.svg"
+            alt=""
+            width="40"
+            height="40"
+          />Metamask
+        </button>
+        <button
+          class="connect-wallet-option"
+          type="button"
+          data-wallet="walletconnect"
+          data-name="Wallet Connect"
+          data-install=""
+        >
+          <img
+            class="connect-wallet-logo"
+            src="./img/connect-wallet/walletconnect.svg"
+            alt=""
+            width="40"
+            height="40"
+          />Wallet Connect
+        </button>
+        <button
+          class="connect-wallet-option"
+          type="button"
+          data-wallet="coinbase"
+          data-name="Coinbase"
+          data-install="https://www.coinbase.com/wallet/downloads"
+        >
+          <img
+            class="connect-wallet-logo"
+            src="./img/connect-wallet/coinbase.svg"
+            alt=""
+            width="40"
+            height="40"
+          />Coinbase
+        </button>
+      </div>
+      <p class="connect-wallet-message js-wallet-message" role="status"></p>
+    </div>
+    <div class="js-wallet-connected" hidden>
+      <h1 class="split-title">Wallet Connected</h1>
+      <p class="split-text lead">
+        <span class="js-wallet-provider"></span>:
+        <span class="js-wallet-address"></span>
+      </p>
+      <div class="split-buttons">
+        <a class="button" href="./marketplace.html">Browse Marketplace</a>
+        <button class="button button-outline js-disconnect" type="button">
+          Disconnect
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

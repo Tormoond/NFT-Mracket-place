@@ -1,0 +1,53 @@
+<section class="catalog-section js-catalog" id="catalog">
+  <h2 class="visually-hidden">Catalog</h2>
+  <div class="tabs-bar">
+    <div
+      class="container tabs js-catalog-tabs"
+      role="tablist"
+      aria-label="Marketplace"
+    >
+      <button
+        class="tabs-button is-active"
+        type="button"
+        role="tab"
+        id="catalog-panel-nfts"
+        data-tab="nfts"
+        aria-controls="catalog-panel"
+        aria-selected="true"
+        tabindex="0"
+      >
+        NFTs<span class="tabs-count"></span>
+      </button>
+      <button
+        class="tabs-button"
+        type="button"
+        role="tab"
+        id="catalog-panel-collections"
+        data-tab="collections"
+        aria-controls="catalog-panel"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Collections<span class="tabs-count"></span>
+      </button>
+    </div>
+  </div>
+  <div class="catalog-panel" id="catalog-panel" role="tabpanel">
+    <div class="container">
+      <ul class="card-grid catalog-list js-catalog-list"></ul>
+      <div class="empty-state js-catalog-empty" hidden>
+        <p class="empty-state-title">Nothing matches your search</p>
+        <button class="button button-outline js-clear-search" type="button">
+          Clear search
+        </button>
+      </div>
+      <button
+        class="button button-outline catalog-button js-load-more"
+        type="button"
+        hidden
+      >
+        Load more
+      </button>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,124 @@
+<section class="artist-section" id="artist">
+  <picture>
+    <source
+      media="(min-width: 768px)"
+      srcset="./img/artist/artist-desktop-banner-dawn.webp"
+    />
+    <img
+      class="artist-banner"
+      src="./img/artist/artist-mobile-banner-dawn.webp"
+      alt=""
+      width="750"
+      height="500"
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="container artist-container">
+    <img
+      class="artist-avatar js-artist-avatar"
+      alt=""
+      width="120"
+      height="120"
+    />
+    <h1 class="page-title artist-name js-artist-name"></h1>
+    <div class="artist-actions">
+      <button class="button artist-button js-copy-address" type="button">
+        <svg class="button-icon" aria-hidden="true">
+          <use href="./img/icons.svg#icon-copy"></use></svg
+        ><span class="visually-hidden">Copy address</span
+        ><span class="js-artist-address"></span>
+      </button>
+      <button
+        class="button button-outline artist-button js-follow"
+        type="button"
+        aria-pressed="false"
+      >
+        <svg class="button-icon artist-icon-plus" aria-hidden="true">
+          <use href="./img/icons.svg#icon-plus"></use>
+        </svg>
+        <svg class="button-icon artist-icon-check" aria-hidden="true">
+          <use href="./img/icons.svg#icon-check"></use>
+        </svg>
+        <span class="js-follow-text">Follow</span>
+      </button>
+    </div>
+    <dl class="stats artist-stats">
+      <div>
+        <dt>Volume</dt>
+        <dd class="js-artist-volume"></dd>
+      </div>
+      <div>
+        <dt>NFTs Sold</dt>
+        <dd class="js-artist-sold"></dd>
+      </div>
+      <div>
+        <dt>Followers</dt>
+        <dd class="js-artist-followers"></dd>
+      </div>
+    </dl>
+    <div>
+      <h2 class="info-label">Bio</h2>
+      <p class="lead js-artist-bio"></p>
+    </div>
+    <div class="artist-links">
+      <h2 class="info-label">Links</h2>
+      <ul class="social-list">
+        <li>
+          <a
+            class="social-link"
+            href="https://etherscan.io/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Website"
+            ><svg class="social-icon" aria-hidden="true">
+              <use href="./img/icons.svg#icon-globe"></use></svg
+          ></a>
+        </li>
+        <li>
+          <a
+            class="social-link"
+            href="https://discord.com/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Discord"
+            ><svg class="social-icon" aria-hidden="true">
+              <use href="./img/icons.svg#icon-discord"></use></svg
+          ></a>
+        </li>
+        <li>
+          <a
+            class="social-link"
+            href="https://www.youtube.com/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="YouTube"
+            ><svg class="social-icon" aria-hidden="true">
+              <use href="./img/icons.svg#icon-youtube"></use></svg
+          ></a>
+        </li>
+        <li>
+          <a
+            class="social-link"
+            href="https://x.com/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Twitter"
+            ><svg class="social-icon" aria-hidden="true">
+              <use href="./img/icons.svg#icon-twitter"></use></svg
+          ></a>
+        </li>
+        <li>
+          <a
+            class="social-link"
+            href="https://www.instagram.com/"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Instagram"
+            ><svg class="social-icon" aria-hidden="true">
+              <use href="./img/icons.svg#icon-instagram"></use></svg
+          ></a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,26 @@
+.toast-region {
+  position: fixed;
+  inset: auto 20px 24px;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 16px 24px;
+  background-color: var(--main);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  color: var(--background);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  animation: toast-in 250ms ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}

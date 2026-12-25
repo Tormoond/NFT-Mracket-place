@@ -1,0 +1,85 @@
+/* Сторінки з ілюстрацією збоку: гаманець і реєстрація */
+.split-image {
+  width: 100%;
+  height: 232px;
+  object-fit: cover;
+}
+
+.split-content {
+  width: calc(100% - 60px);
+  margin: 0 auto;
+  padding: 30px 0 40px;
+}
+
+.split-title {
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.split-text {
+  margin: 20px 0 40px;
+  overflow-wrap: anywhere;
+}
+
+.split-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 374px) {
+  .split-content {
+    width: calc(100% - 40px);
+  }
+
+  .split-title {
+    font-size: 34px;
+  }
+}
+
+@media (min-width: 768px) {
+  .split-section {
+    display: grid;
+    grid-template-columns: 397fr 437fr;
+    min-height: 530px;
+  }
+
+  .split-cover {
+    position: relative;
+  }
+
+  .split-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  .split-content {
+    width: auto;
+    margin: 0;
+    padding: 80px 72px 80px 40px;
+  }
+
+  .split-buttons {
+    max-width: 320px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .split-section {
+    grid-template-columns: 610fr 670fr;
+    min-height: 642px;
+  }
+
+  .split-content {
+    max-width: 560px;
+    padding: 100px 40px 100px 60px;
+  }
+
+  .split-title {
+    font-size: 51px;
+    line-height: 1.1;
+  }
+}

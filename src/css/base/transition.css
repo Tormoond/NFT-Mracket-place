@@ -1,0 +1,163 @@
+/*
+ * Переходи малює сам браузер (View Transitions): він робить знімки «до» і
+ * «після», а тут описано, як один перетікає в інший. Де браузер цього не вміє
+ * або анімації вимкнено, усе перемикається одразу.
+ */
+:root {
+  --page-time: 850ms;
+  --page-ease: cubic-bezier(0.35, 0.15, 0.25, 1);
+  /* Висота дуги, що йде попереду нової сторінки */
+  --horizon: clamp(48px, 10vw, 180px);
+  /* Шлях сторінки за нижній край екрана разом із дугою та сяйвом */
+  --page-travel: calc(100vh + var(--horizon) + 80px);
+}
+
+/* ---------- Між сторінками ---------- */
+/* На кнопку «Назад» page-transition-animation.js міняє forward на back */
+@view-transition {
+  navigation: auto;
+  types: page forward;
+}
+
+:root:active-view-transition-type(page)::view-transition {
+  background-color: var(--background);
+}
+
+:root:active-view-transition-type(page)::view-transition-group(*) {
+  animation-duration: var(--page-time);
+  animation-timing-function: var(--page-ease);
+}
+
+:root:active-view-transition-type(page)::view-transition-old(root),
+:root:active-view-transition-type(page)::view-transition-new(root) {
+  animation-timing-function: var(--page-ease);
+  mix-blend-mode: normal;
+}
+
+/* Верхня сторінка — як планета: дуга зі світанковим сяйвом по краю. Дуга — це
+   верхня рамка, яка лишається над екраном, коли сторінка на місці. */
+:root:active-view-transition-type(forward)::view-transition-new(root),
+:root:active-view-transition-type(back)::view-transition-old(root) {
+  z-index: 1;
+  margin-top: calc(var(--horizon) * -1);
+  background-color: var(--background);
+  border-top: var(--horizon) solid var(--background);
+  border-radius: 50% 50% 0 0 / var(--horizon) var(--horizon) 0 0;
+  box-shadow: 0 0 3px 1px var(--main), 0 0 24px 4px var(--accent),
+    0 0 90px 24px color-mix(in srgb, var(--glow) 80%, transparent);
+}
+
+/* Вперед: нова сторінка сходить, стара відступає вглиб, як hero на головній */
+:root:active-view-transition-type(forward)::view-transition-new(root) {
+  animation-name: page-rise;
+}
+
+:root:active-view-transition-type(forward)::view-transition-old(root) {
+  animation-name: page-recede;
+}
+
+/* Назад: те саме навпаки. Шапка чи картинка, якої на попередній сторінці не
+   видно, сідає разом зі своєю сторінкою. */
+:root:active-view-transition-type(back)::view-transition-old(root),
+:root:active-view-transition-type(back)::view-transition-old(*):only-child {
+  animation-name: page-set;
+}
+
+:root:active-view-transition-type(back)::view-transition-new(root) {
+  animation-name: page-return;
+}
+
+@keyframes page-rise {
+  from {
+    transform: translateY(var(--page-travel));
+  }
+}
+
+@keyframes page-set {
+  to {
+    transform: translateY(var(--page-travel));
+  }
+}
+
+@keyframes page-recede {
+  to {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes page-return {
+  from {
+    opacity: 0.25;
+    transform: scale(0.9);
+  }
+}
+
+/* Картинка роботи чи митця перелітає зі старої сторінки на нову; ім'я їй дає
+   page-transition-animation.js. Знімки можуть бути обрізані по-різному, тож
+   суміщаємо їх за шириною й серединою, щоб зображення не двоїлося. */
+::view-transition-group(image) {
+  z-index: 1;
+}
+
+::view-transition-image-pair(image) {
+  overflow: clip;
+}
+
+::view-transition-old(image),
+::view-transition-new(image) {
+  inset-block: 0;
+  margin-block: auto;
+  animation-duration: 400ms;
+}
+
+/* ---------- Усередині сторінки: вкладки, пошук, фільтри ---------- */
+/* Летять лише картки. Сама сторінка в переході участі не бере, тож меню,
+   вкладки й пошук увесь час приймають кліки. */
+:root:active-view-transition-type(list) {
+  view-transition-name: none;
+}
+
+:root:active-view-transition-type(list)::view-transition {
+  pointer-events: none;
+}
+
+:root:active-view-transition-type(list) .nft-card,
+:root:active-view-transition-type(list) .collection-card,
+:root:active-view-transition-type(list) .rankings-row {
+  view-transition-name: var(--item);
+  view-transition-class: item;
+}
+
+:root:active-view-transition-type(list) .tabs-button.is-active::after {
+  view-transition-name: tab-line;
+}
+
+::view-transition-group(.item),
+::view-transition-group(tab-line) {
+  animation-duration: 450ms;
+  animation-timing-function: var(--page-ease);
+}
+
+/* Картки, яких не було, з'являються; яких більше немає — зникають */
+::view-transition-new(.item):only-child {
+  animation: item-in 350ms 100ms var(--ease-out) both;
+}
+
+::view-transition-old(.item):only-child {
+  animation: item-out 150ms ease both;
+}
+
+@keyframes item-in {
+  from {
+    opacity: 0;
+    transform: translateY(36px);
+  }
+}
+
+@keyframes item-out {
+  to {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}

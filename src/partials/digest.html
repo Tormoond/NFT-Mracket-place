@@ -1,0 +1,52 @@
+<section class="section digest-section" id="digest">
+  <div class="container">
+    <div class="digest-card">
+      <picture>
+        <source
+          media="(min-width: 1280px)"
+          srcset="./img/digest/digest-desktop.webp"
+        />
+        <img
+          class="digest-image"
+          src="./img/digest/digest-mobile.webp"
+          alt="Astronaut reading a newspaper"
+          width="600"
+          height="560"
+          loading="lazy"
+        />
+      </picture>
+      <div>
+        <h2 class="section-title">Join Our Weekly Digest</h2>
+        <p class="digest-text lead">
+          Get exclusive promotions &amp; updates straight to your inbox.
+        </p>
+        <form class="subscribe-form digest-form js-subscribe-form" novalidate>
+          <div class="subscribe-row">
+            <label class="visually-hidden" for="digest-email"
+              >Email address</label
+            >
+            <input
+              class="subscribe-input"
+              id="digest-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="Enter your email here"
+              aria-describedby="digest-email-error"
+            />
+            <button class="button subscribe-button" type="submit">
+              <svg class="button-icon" aria-hidden="true">
+                <use href="./img/icons.svg#icon-envelope"></use></svg
+              >Subscribe
+            </button>
+          </div>
+          <p
+            class="field-error js-subscribe-error"
+            id="digest-email-error"
+            role="alert"
+          ></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

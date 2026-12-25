@@ -1,0 +1,107 @@
+.creators-list {
+  display: grid;
+  gap: 20px;
+}
+
+.creators-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px;
+  background-color: var(--cards-color);
+  border-radius: var(--radius);
+  transition: transform 300ms ease;
+}
+
+/* Підйом лише там, де є курсор; на дотику картка трохи стискається */
+@media (hover: hover) {
+  .creators-item:hover {
+    transform: translateY(-6px);
+  }
+}
+
+@media (hover: none) {
+  .creators-item:active {
+    transform: scale(0.98);
+  }
+}
+
+.creators-rank {
+  position: absolute;
+  top: 13px;
+  left: 12px;
+}
+
+.creators-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+.creators-name {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.creators-sales {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.creators-sales span {
+  margin-left: 6px;
+  color: var(--main);
+  font-family: var(--font-mono);
+}
+
+@media (max-width: 767px) {
+  .creators-item:nth-child(n + 6) {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .creators-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1279px) {
+  .creators-item:nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .creators-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .creators-item {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .creators-rank {
+    top: 20px;
+    left: 20px;
+  }
+
+  .creators-avatar {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (max-width: 374px) {
+  .creators-item {
+    gap: 14px;
+    padding: 20px 16px;
+  }
+
+  .creators-sales {
+    font-size: 14px;
+  }
+}

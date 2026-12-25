@@ -1,0 +1,17 @@
+@media (max-width: 599px) {
+  .nft-more-list > :nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 1099px) {
+  .nft-more-list > :nth-child(n + 7) {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .nft-more-list {
+    row-gap: 60px;
+  }
+}

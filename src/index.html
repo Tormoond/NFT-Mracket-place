@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Discover digital art, follow top creators and collect NFTs."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NFT Marketplace" />
+    <meta
+      property="og:description"
+      content="Discover digital art, follow top creators and collect NFTs."
+    />
+    <load src="partials/head-links.html" />
+    <title>NFT Marketplace</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <load src="partials/header.html" />
+
+    <main id="main">
+      <load src="partials/hero.html" />
+      <!-- Усе після hero лежить на окремому шарі, що наїжджає на нього -->
+      <div class="home-content js-home-content">
+        <load src="partials/trending.html" />
+        <load src="partials/creators.html" />
+        <load src="partials/categories.html" />
+        <load src="partials/discover.html" />
+        <load src="partials/highlight.html" />
+        <load src="partials/how-it-works.html" />
+        <load src="partials/digest.html" />
+      </div>
+    </main>
+
+    <load src="partials/footer.html" />
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

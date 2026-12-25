@@ -1,0 +1,71 @@
+.subscribe-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.subscribe-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 20px;
+  background-color: var(--main);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  color: var(--background);
+}
+
+.subscribe-input::placeholder {
+  color: var(--background);
+  opacity: 1;
+}
+
+.subscribe-button {
+  min-height: 46px;
+  color: var(--on-accent);
+}
+
+/* Кнопка всередині поля */
+@media (min-width: 768px) {
+  .footer-form .subscribe-row {
+    position: relative;
+    display: block;
+    max-width: 420px;
+  }
+
+  .footer-form .subscribe-input {
+    height: 60px;
+    padding-right: 195px;
+    border: none;
+  }
+
+  .footer-form .subscribe-button {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 179px;
+    padding: 0;
+  }
+
+  .footer-form .button-icon {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .digest-form .subscribe-row {
+    position: relative;
+    display: block;
+  }
+
+  .digest-form .subscribe-input {
+    height: 60px;
+    padding-right: 225px;
+    border: none;
+  }
+
+  .digest-form .subscribe-button {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 210px;
+    padding: 0;
+  }
+}

@@ -1,0 +1,56 @@
+.connect-wallet-option {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 60px;
+  padding: 10px 40px;
+  background-color: var(--cards-color);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  font-size: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 250ms ease;
+}
+
+.connect-wallet-option:hover {
+  background-color: var(--cards-hover);
+}
+
+.connect-wallet-option:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.connect-wallet-logo {
+  width: 32px;
+  height: 32px;
+}
+
+.connect-wallet-message:not(:empty) {
+  margin-top: 20px;
+}
+
+.connect-wallet-link {
+  color: var(--accent-light);
+  text-decoration: underline;
+}
+
+@media (max-width: 374px) {
+  .connect-wallet-option {
+    gap: 16px;
+    padding: 10px 24px;
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .connect-wallet-option {
+    min-height: 72px;
+  }
+
+  .connect-wallet-logo {
+    width: 40px;
+    height: 40px;
+  }
+}

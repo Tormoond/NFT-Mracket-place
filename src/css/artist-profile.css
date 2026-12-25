@@ -1,0 +1,105 @@
+.artist-banner {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.artist-container {
+  position: relative;
+  display: grid;
+  gap: 30px;
+  padding-bottom: 40px;
+}
+
+.artist-avatar {
+  margin: -72px auto 0;
+  background: var(--background) center / cover;
+  border: 2px solid var(--background);
+  border-radius: var(--radius);
+}
+
+.artist-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.artist-icon-check,
+.is-following .artist-icon-plus {
+  display: none;
+}
+
+.is-following .artist-icon-check {
+  display: block;
+}
+
+.artist-links .social-list {
+  margin-left: -10px;
+}
+
+.artist-links .social-link {
+  padding: 10px;
+}
+
+.artist-links .social-icon {
+  width: 24px;
+  height: 24px;
+}
+
+@media (min-width: 768px) {
+  .artist-banner {
+    height: 280px;
+  }
+
+  .artist-avatar {
+    margin-left: 0;
+  }
+
+  .artist-actions {
+    flex-direction: row;
+  }
+
+  .artist-button {
+    padding: 0 24px;
+  }
+
+  .artist-stats {
+    max-width: 510px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .artist-banner {
+    height: 320px;
+  }
+
+  .artist-container {
+    grid-template-columns: 1fr auto;
+  }
+
+  .artist-container > * {
+    grid-column: 1 / 3;
+  }
+
+  .artist-container > .artist-name {
+    grid-column: 1;
+    align-self: center;
+  }
+
+  .artist-container > .artist-actions {
+    grid-column: 2;
+  }
+
+  .artist-links .social-list {
+    margin-left: -6px;
+  }
+
+  .artist-links .social-link {
+    padding: 6px;
+  }
+
+  .artist-links .social-icon {
+    width: 32px;
+    height: 32px;
+  }
+}

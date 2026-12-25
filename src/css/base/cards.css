@@ -1,0 +1,187 @@
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 30px;
+}
+
+/* Список заповнює JS: до того тримаємо місце, щоб футер не стрибав */
+.card-grid:empty {
+  min-height: 100vh;
+}
+
+/* Посилання із заголовка накриває всю картку */
+.card-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card-link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.artist-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  transition: color 250ms ease;
+}
+
+/* Зона дотику 44px */
+.artist-link::after {
+  content: '';
+  position: absolute;
+  inset: -5px 0 -15px;
+}
+
+.artist-link:hover {
+  color: var(--accent-light);
+}
+
+.artist-link-avatar {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.artist-link-sans {
+  font-family: inherit;
+}
+
+.nft-card,
+.collection-card {
+  position: relative;
+  transition: transform 300ms ease;
+}
+
+/* Підйом лише там, де є курсор; на дотику картка трохи стискається */
+@media (hover: hover) {
+  .nft-card:hover,
+  .collection-card:hover {
+    transform: translateY(-6px);
+  }
+}
+
+@media (hover: none) {
+  .nft-card:active,
+  .collection-card:active {
+    transform: scale(0.98);
+  }
+}
+
+.nft-card {
+  background-color: var(--background);
+  border-radius: var(--radius);
+}
+
+.card-grid-light .nft-card {
+  background-color: var(--cards-color);
+}
+
+.nft-card-image {
+  width: 100%;
+  aspect-ratio: 315 / 238;
+  object-fit: cover;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.nft-card-body {
+  padding: 20px 20px 25px;
+}
+
+.nft-card-title,
+.collection-card-title {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.nft-card-title {
+  margin-bottom: 5px;
+}
+
+.nft-card-prices {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 22px;
+  font: 400 12px / 1.1 var(--font-mono);
+}
+
+.nft-card-prices > :last-child {
+  text-align: right;
+}
+
+.nft-card-prices dt {
+  margin-bottom: 8px;
+  color: var(--muted);
+}
+
+.collection-card-main,
+.collection-card-thumbs > * {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.collection-card-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.collection-card-count {
+  grid-column: 3;
+  display: grid;
+  place-items: center;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  font: 700 16px / 1 var(--font-mono);
+}
+
+.collection-card-title {
+  margin-bottom: 10px;
+}
+
+@media (min-width: 600px) {
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .nft-card-image {
+    aspect-ratio: 330 / 295;
+  }
+
+  .nft-card-body {
+    padding: 20px 30px 25px;
+  }
+
+  .nft-card-prices dd {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  .collection-card-count {
+    font-size: 22px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -1,0 +1,33 @@
+:root {
+  /* Палітра з картини «Space Walking»: три основні кольори й один акцент.
+     Щоб перефарбувати інтерфейс, досить змінити їх і сяйво --glow. */
+  --background: #081820; /* нічне небо: тло сторінок */
+  --cards-color: #12313d; /* петроль: картки, панелі, футер */
+  --main: #f7efdd; /* місячне світло: текст і світлі поля */
+  --accent: #ff8a4a; /* світанок: кнопки, іконки, фокус */
+
+  /* Відтінки, змішані з тих самих чотирьох кольорів */
+  --on-accent: var(--background); /* текст та іконки на акценті */
+  --hover-color: color-mix(in srgb, var(--accent) 78%, var(--main));
+  --accent-light: color-mix(in srgb, var(--accent) 62%, var(--main));
+  --main-hover: color-mix(in srgb, var(--main) 78%, var(--accent));
+  --cards-hover: color-mix(in srgb, var(--cards-color) 86%, var(--main));
+  --line: color-mix(in srgb, var(--cards-color) 80%, var(--main));
+  --muted: color-mix(in srgb, var(--main) 60%, var(--cards-color));
+  --soft: color-mix(in srgb, var(--main) 82%, var(--cards-color));
+  --placeholder: color-mix(in srgb, var(--main) 28%, var(--cards-color));
+  --glow: #1c7388; /* петроль на світлі: сяйво в hero */
+  --teal: #2f8ca1; /* найсвітліший петроль: ілюстрації How It Works */
+
+  /* Стани: зростання, падіння, помилка */
+  --positive: #56d6a0;
+  --negative: #ff8f8a;
+  --error: #ffa8a3;
+
+  --font-mono: 'Space Mono', monospace;
+  --radius: 20px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  font-family: 'Work Sans', sans-serif;
+  font-weight: 400;
+}

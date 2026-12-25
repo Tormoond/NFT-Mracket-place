@@ -1,0 +1,183 @@
+.rankings-section {
+  padding: 40px 0;
+}
+
+.rankings-text {
+  margin: 10px 0 30px;
+}
+
+.rankings-table,
+.rankings-table thead,
+.rankings-table tbody {
+  display: block;
+}
+
+.rankings-table {
+  margin-top: 40px;
+}
+
+.rankings-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 80px;
+  align-items: center;
+  column-gap: 14px;
+  min-height: 50px;
+  margin-bottom: 20px;
+  padding: 0 10px 0 7px;
+  background-color: var(--cards-color);
+  border-radius: var(--radius);
+  font: 400 12px / 1.4 var(--font-mono);
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color 250ms ease;
+}
+
+.rankings-row:not(.rankings-head):hover {
+  background-color: var(--cards-hover);
+}
+
+.rankings-row th {
+  padding: 0;
+  font-weight: 400;
+}
+
+.rankings-row td {
+  padding: 0;
+}
+
+.rankings-head {
+  min-height: 48px;
+  background-color: transparent;
+  border: 1px solid var(--cards-color);
+  color: var(--muted);
+}
+
+.rankings-head .rankings-cell-rank {
+  text-align: center;
+}
+
+.rankings-cell-rank .rank {
+  background-color: transparent;
+  font-size: 12px;
+}
+
+.rankings-cell-change,
+.rankings-cell-sold {
+  display: none;
+}
+
+.rankings-cell-change.is-up {
+  color: var(--positive);
+}
+
+.rankings-cell-change.is-down {
+  color: var(--negative);
+}
+
+.rankings-artist {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 16px / 1.4 'Work Sans', sans-serif;
+}
+
+.rankings-avatar {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.rankings-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 374px) {
+  .rankings-row {
+    grid-template-columns: 24px minmax(0, 1fr) auto;
+    column-gap: 8px;
+  }
+
+  .rankings-cell-rank .rank {
+    width: 24px;
+  }
+
+  .rankings-artist {
+    gap: 8px;
+  }
+}
+
+/* Місце під рядки, які малює JS */
+.rankings-table tbody:empty {
+  min-height: 100vh;
+}
+
+@media (min-width: 768px) {
+  .rankings-row {
+    grid-template-columns: 30px minmax(0, 1fr) 106px 134px;
+    min-height: 60px;
+    padding: 0 20px 0 16px;
+    font-size: 16px;
+  }
+
+  .rankings-head {
+    min-height: 48px;
+  }
+
+  .rankings-cell-change {
+    display: block;
+  }
+
+  .rankings-cell-rank .rank {
+    font-size: 16px;
+  }
+
+  .rankings-artist {
+    font-size: 22px;
+    font-weight: 600;
+  }
+}
+
+@media (min-width: 1280px) {
+  .rankings-section {
+    padding: 80px 0 40px;
+  }
+
+  .rankings-text {
+    margin-bottom: 80px;
+  }
+
+  .rankings-row {
+    grid-template-columns: 30px minmax(0, 1fr) 180px 180px 160px;
+    column-gap: 0;
+    min-height: 84px;
+    padding: 0 20px;
+  }
+
+  .rankings-head {
+    min-height: 48px;
+  }
+
+  .rankings-row .rankings-cell-artist {
+    padding: 0 20px;
+  }
+
+  .rankings-cell-sold {
+    display: block;
+  }
+
+  .rankings-cell-rank .rank {
+    background-color: var(--background);
+  }
+
+  .rankings-artist {
+    gap: 20px;
+  }
+
+  .rankings-avatar {
+    width: 60px;
+    height: 60px;
+  }
+}

@@ -1,0 +1,82 @@
+<section class="rankings-section" id="rankings">
+  <div class="container">
+    <h1 class="page-title">Top Creators</h1>
+    <p class="rankings-text lead">
+      Check out top ranking NFT artists on the NFT Marketplace.
+    </p>
+    <div
+      class="tabs rankings-tabs js-rankings-tabs"
+      role="tablist"
+      aria-label="Period"
+    >
+      <button
+        class="tabs-button is-active"
+        type="button"
+        role="tab"
+        id="rankings-panel-today"
+        data-tab="today"
+        aria-controls="rankings-panel"
+        aria-selected="true"
+        tabindex="0"
+      >
+        <span class="tabs-long">Today</span
+        ><span class="tabs-short" aria-hidden="true">1d</span>
+      </button>
+      <button
+        class="tabs-button"
+        type="button"
+        role="tab"
+        id="rankings-panel-week"
+        data-tab="week"
+        aria-controls="rankings-panel"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <span class="tabs-long">This Week</span
+        ><span class="tabs-short" aria-hidden="true">7d</span>
+      </button>
+      <button
+        class="tabs-button"
+        type="button"
+        role="tab"
+        id="rankings-panel-month"
+        data-tab="month"
+        aria-controls="rankings-panel"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        <span class="tabs-long">This Month</span
+        ><span class="tabs-short" aria-hidden="true">30d</span>
+      </button>
+      <button
+        class="tabs-button"
+        type="button"
+        role="tab"
+        id="rankings-panel-all"
+        data-tab="all"
+        aria-controls="rankings-panel"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        All Time
+      </button>
+    </div>
+    <div id="rankings-panel" role="tabpanel">
+      <table class="rankings-table">
+        <thead>
+          <tr class="rankings-row rankings-head">
+            <th class="rankings-cell-rank" scope="col">
+              <span aria-hidden="true">#</span
+              ><span class="visually-hidden">Rank</span>
+            </th>
+            <th class="rankings-cell-artist" scope="col">Artist</th>
+            <th class="rankings-cell-change" scope="col">Change</th>
+            <th class="rankings-cell-sold" scope="col">NFTs Sold</th>
+            <th class="rankings-cell-volume" scope="col">Volume</th>
+          </tr>
+        </thead>
+        <tbody class="js-rankings-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+.digest-card {
+  display: grid;
+  gap: 30px;
+}
+
+.digest-image {
+  width: 100%;
+  aspect-ratio: 315 / 255;
+  object-fit: cover;
+  border-radius: var(--radius);
+}
+
+.digest-text {
+  margin: 10px 0 40px;
+}
+
+@media (min-width: 768px) {
+  .digest-card {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 40px 30px;
+    background-color: var(--cards-color);
+    border-radius: var(--radius);
+  }
+
+  .digest-image {
+    aspect-ratio: 300 / 280;
+  }
+}
+
+@media (min-width: 1280px) {
+  .digest-card {
+    gap: 80px;
+    padding: 60px;
+  }
+
+  .digest-image {
+    aspect-ratio: 425 / 310;
+  }
+}

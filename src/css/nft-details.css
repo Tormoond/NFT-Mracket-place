@@ -1,0 +1,168 @@
+.nft-cover {
+  position: relative;
+  /* Пропорції роботи: на телефоні вона займає всю ширину без смуг збоку */
+  aspect-ratio: 660 / 590;
+  max-height: 70vh;
+  overflow: hidden;
+}
+
+.nft-cover-wide,
+.nft-cover-art,
+.nft-cover-backdrop {
+  width: 100%;
+  height: 100%;
+  background: center / cover no-repeat;
+  object-fit: cover;
+}
+
+/* Квадратні роботи показуємо цілими на розмитому тлі */
+.nft-cover-backdrop {
+  position: absolute;
+  inset: 0;
+  filter: blur(30px) brightness(0.55);
+  transform: scale(1.15);
+}
+
+/* Рамка картинки збігається з самою роботою, щоб перехід між сторінками
+   приводив картку точно на її місце */
+.nft-cover-art {
+  position: relative;
+  width: auto;
+  aspect-ratio: auto 660 / 590;
+  margin: 0 auto;
+  background-size: contain;
+  object-fit: contain;
+}
+
+.nft-details-container {
+  display: grid;
+  gap: 30px;
+  padding: 40px 0;
+}
+
+.nft-details-date {
+  margin-top: 10px;
+  color: var(--muted);
+}
+
+.nft-details-auction {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 30px;
+  background-color: var(--cards-color);
+  border-radius: var(--radius);
+}
+
+.nft-details-prices {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+}
+
+.nft-details-prices > :last-child {
+  text-align: right;
+}
+
+.nft-details-prices dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.nft-details-info {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.nft-details-description {
+  white-space: pre-line;
+}
+
+.nft-details-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 6px 0;
+  transition: color 250ms ease;
+}
+
+.nft-details-link:hover {
+  color: var(--accent-light);
+}
+
+.nft-details-icon {
+  width: 32px;
+  height: 32px;
+  color: var(--muted);
+}
+
+.nft-details-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+.nft-details-tag {
+  display: block;
+  padding: 12px 24px;
+  background-color: var(--cards-color);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-transform: uppercase;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.nft-details-tag:hover {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* У файлах робіт верхні кути вже закруглені — ховаємо їх за край екрана */
+@media (max-width: 767px) and (orientation: portrait) {
+  .nft-cover-art {
+    transform: scale(1.045);
+  }
+}
+
+@media (min-width: 768px) {
+  .nft-cover {
+    aspect-ratio: auto;
+    max-height: none;
+    height: 420px;
+  }
+
+  .nft-details-container {
+    grid-template-columns: minmax(0, 605px) 295px;
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+  }
+
+  .nft-details-auction {
+    grid-area: 1 / 2 / 3 / 3;
+    position: sticky;
+    top: 30px;
+    align-self: start;
+  }
+}
+
+@media (min-width: 1280px) {
+  .nft-cover {
+    height: 560px;
+  }
+
+  .nft-details-link,
+  .artist-link-large {
+    font-size: 22px;
+  }
+
+  .nft-details-tags {
+    gap: 15px;
+  }
+
+  .nft-details-tag {
+    padding: 12px 30px;
+  }
+}

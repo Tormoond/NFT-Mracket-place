@@ -1,0 +1,354 @@
+/*
+ * Преміальна картка: фото на ній оживає (premium-scene.js). Спершу спільне,
+ * нижче — власне оформлення кожної роботи. Для нової роботи опишіть клас
+ * premium-<id>; досить самих змінних.
+ */
+.premium-item {
+  --tone: var(--accent); /* іконка, кнопка, рамка, сяйво */
+  --tone-2: var(--glow); /* другий колір рамки й сяйва */
+  --on-tone: var(--on-accent); /* текст на кнопці */
+  --card: var(--cards-color); /* тло картки: продовжує низ картини */
+  --ink: var(--main); /* текст на ній */
+  --shape: var(--radius); /* кути картки; верхні має й фото */
+}
+
+.premium-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  border-radius: var(--shape);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 35%),
+    0 0 90px color-mix(in srgb, var(--tone) 20%, transparent);
+  color: var(--ink);
+}
+
+/* Рамка довкола картки */
+.premium-card::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -3;
+  background: linear-gradient(170deg, var(--tone-2), var(--tone));
+  border-radius: var(--shape);
+}
+
+/* Тло під текстом. Воно нижче за полотно сцени, тож усе, що вилітає з фото,
+   пролітає між тлом і текстом. */
+.premium-card::after {
+  content: '';
+  grid-area: 2 / 1;
+  z-index: -2;
+  background: var(--card);
+  border-radius: var(--shape);
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.premium-cover {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  border-radius: var(--shape);
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.premium-image {
+  width: 100%;
+  aspect-ratio: 315 / 238;
+  object-fit: cover;
+  border-radius: inherit;
+  transition: opacity 600ms ease;
+}
+
+/* Полотно більше за фото: те, що ближче до глядача, вилітає за рамку */
+.premium-scene {
+  --bleed: 40px;
+  position: absolute;
+  top: calc(var(--bleed) * -1);
+  left: calc(var(--bleed) * -1);
+  z-index: -1;
+  width: calc(100% + var(--bleed) * 2);
+  height: calc(100% + var(--bleed) * 2);
+  pointer-events: none;
+}
+
+.premium-cover.is-live .premium-image {
+  opacity: 0;
+}
+
+.premium-cover:not(.is-live) .premium-scene {
+  visibility: hidden;
+}
+
+@media print {
+  .premium-cover.is-live .premium-image {
+    opacity: 1;
+  }
+}
+
+.premium-card-body {
+  grid-area: 2 / 1;
+  min-width: 0;
+  padding: 20px 20px 25px;
+}
+
+.premium-card .card-link::after {
+  border-radius: var(--shape);
+}
+
+.premium-card .artist-link:hover {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.premium-card .nft-card-prices dt {
+  color: inherit;
+  opacity: 0.8;
+}
+
+@media (min-width: 768px) {
+  .premium-image {
+    aspect-ratio: 330 / 295;
+  }
+
+  .premium-card-body {
+    padding: 20px 30px 25px;
+  }
+}
+
+/* Немає ні WebGL, ні запису сцени: фото повільно наближається */
+.premium-cover.is-drifting {
+  overflow: hidden;
+}
+
+.premium-cover.is-drifting .premium-image {
+  animation: premium-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes premium-drift {
+  to {
+    transform: scale(1.12) translate(-6px, 6px);
+  }
+}
+
+/* ---------- Sunset Dimension: портал, під яким сходить сонце ---------- */
+.premium-sunset-dimension {
+  --tone: #ffb35c;
+  --tone-2: #6ff0e0;
+  --card: radial-gradient(75% 110% at 50% 135%, #b8601f, transparent),
+    linear-gradient(#030608, #0d181d);
+  --dome: clamp(110px, 16vw, 200px);
+  --shape: var(--dome) var(--dome) 20px 20px;
+}
+
+/* ---------- Distant Galaxy: низ картки вигнутий, як планета ---------- */
+.premium-distant-galaxy {
+  --tone: #7df0cf;
+  --tone-2: #8f80ff;
+  --card: linear-gradient(100deg, #3a1b1a, #17131f 55%, #0e1126);
+  --shape: 20px 20px 50% 50% / 20px 20px 56px 56px;
+}
+
+.premium-distant-galaxy .premium-card-body {
+  padding-bottom: 52px;
+}
+
+/* ---------- Life On Edena: червона рівнина тече з картини в картку ---------- */
+.premium-life-on-edena {
+  --tone: #f6e3a1;
+  --tone-2: #2f97a0;
+  --card: linear-gradient(#ea7857, #d9603f);
+  --ink: #2b0f1a;
+  --leaf: clamp(56px, 8vw, 96px);
+  --shape: var(--leaf) 20px var(--leaf) 20px;
+}
+
+.premium-life-on-edena .premium-card::before {
+  inset: -8px;
+  background: none;
+  border: 2px solid var(--tone);
+}
+
+/* ---------- CryptoCity: зрізані кути й неон ---------- */
+.premium-cryptocity {
+  --tone: #ff4d97;
+  --tone-2: #36e6ff;
+  --card: repeating-linear-gradient(
+      rgb(54 230 255 / 7%) 0 1px,
+      transparent 1px 4px
+    ),
+    linear-gradient(100deg, #331640, #1a1036 60%, #10204a);
+  --cut: 20px;
+  --shape: var(--cut);
+}
+
+.premium-cryptocity .premium-card::before {
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut)),
+    0 var(--cut)
+  );
+}
+
+.premium-cryptocity .premium-card::after {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    var(--cut) 100%,
+    0 calc(100% - var(--cut))
+  );
+}
+
+.premium-cryptocity .premium-cover {
+  --premium-cut: 1; /* сцена зрізає кути так само */
+}
+
+.premium-cryptocity .premium-image,
+.premium-cryptocity .scene-recording {
+  clip-path: polygon(
+    var(--cut) 0,
+    calc(100% - var(--cut)) 0,
+    100% var(--cut),
+    100% 100%,
+    0 100%,
+    0 var(--cut)
+  );
+}
+
+.premium-cryptocity .nft-card-title {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+/* ---------- Space Tales: кадр коміксу з підписом ---------- */
+.premium-space-tales {
+  --tone: #4fb7c4;
+  --tone-2: #f0b95c;
+  --paper: #f6e8c6;
+  --card: linear-gradient(90deg, var(--paper) 45%, transparent),
+    radial-gradient(#e0a050 1.6px, transparent 2.1px) 0 0 / 8px 8px var(--paper);
+  --ink: #0b0b14;
+  --shape: 6px;
+}
+
+.premium-space-tales .premium-card::before {
+  inset: -5px;
+  background: var(--paper);
+  border-radius: 10px;
+  box-shadow: 12px 12px 0 var(--tone);
+}
+
+.premium-space-tales .premium-card::after {
+  border-top: 4px solid var(--ink);
+}
+
+/* ---------- Space Travel: посадковий талон зі штрихкодом ---------- */
+.premium-space-travel {
+  --tone: #f5a962;
+  --tone-2: #4cc3c9;
+  --ink: #10212b;
+  /* Чотири чверті, кожна з вирізаним кутом */
+  --card: radial-gradient(circle at 0 0, transparent 14px, var(--tone) 14.6px) 0
+      0 / 51% 51%,
+    radial-gradient(circle at 100% 0, transparent 14px, var(--tone) 14.6px) 100%
+      0 / 51% 51%,
+    radial-gradient(circle at 0 100%, transparent 14px, var(--tone) 14.6px) 0
+      100% / 51% 51%,
+    radial-gradient(circle at 100% 100%, transparent 14px, var(--tone) 14.6px)
+      100% 100% / 51% 51%;
+  --shape: 20px;
+}
+
+.premium-space-travel .premium-card::before {
+  content: none;
+}
+
+.premium-space-travel .premium-card::after {
+  background-repeat: no-repeat;
+  border-radius: 0;
+}
+
+/* Штрихкод і лінія відриву; під ними пролітають частинки сцени */
+.premium-space-travel .premium-card-body {
+  background-image: repeating-linear-gradient(
+      90deg,
+      var(--ink) 0 2px,
+      transparent 2px 5px,
+      var(--ink) 5px 9px,
+      transparent 9px 11px,
+      var(--ink) 11px 12px,
+      transparent 12px 16px
+    ),
+    repeating-linear-gradient(var(--ink) 0 6px, transparent 6px 12px);
+  background-position: right 24px top 24px, right 104px top 22px;
+  background-size: 63px 50px, 2px 54px;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Cloud City: картка розчиняється в хмарах ---------- */
+.premium-cloud-city {
+  --tone: #ff9b8a;
+  --tone-2: #35e0f0;
+  --card: linear-gradient(#4d3045, #2f1f35 45%, transparent);
+  --shape: 44px;
+}
+
+.premium-cloud-city .premium-card {
+  box-shadow: 0 0 110px color-mix(in srgb, var(--tone) 24%, transparent);
+}
+
+.premium-cloud-city .premium-card::before {
+  content: none;
+}
+
+/* ---------- Lilac Citadel: стрілчасте вікно фортеці ---------- */
+.premium-lilac-citadel {
+  --tone: #dba8ff;
+  --tone-2: #7fd6cf;
+  --card: linear-gradient(#8145d6, #4c2398);
+  --arch: clamp(96px, 12vw, 156px);
+  --shape: 50% 50% 14px 14px / var(--arch) var(--arch) 14px 14px;
+}
+
+.premium-lilac-citadel .premium-card::before {
+  inset: -9px;
+  background: none;
+  border: 3px double var(--tone);
+}
+
+/* ---------- Violet Descent: приціл і вогні посадкової смуги ---------- */
+.premium-violet-descent {
+  --tone: #c094ff;
+  --tone-2: #5ab7ff;
+  --card: linear-gradient(#110a27, #26155a);
+  --shape: 28px;
+}
+
+.premium-violet-descent .premium-card::before {
+  --side: 44px;
+  inset: -12px;
+  background: none;
+  border: 2px solid var(--tone);
+  border-radius: 38px;
+  /* Від рамки лишаються самі кути */
+  mask: linear-gradient(#000 0 0) 0 0 / var(--side) var(--side),
+    linear-gradient(#000 0 0) 100% 0 / var(--side) var(--side),
+    linear-gradient(#000 0 0) 0 100% / var(--side) var(--side),
+    linear-gradient(#000 0 0) 100% 100% / var(--side) var(--side);
+  mask-repeat: no-repeat;
+}
+
+.premium-violet-descent .premium-card-body {
+  background: radial-gradient(circle, var(--tone) 2px, transparent 3px) 50% 3px /
+    26px 7px repeat-x;
+}

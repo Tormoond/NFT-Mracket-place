@@ -1,0 +1,25 @@
+/* Сцени карток виходять за рамку, але не за край екрана */
+.discover-section {
+  overflow: clip;
+}
+
+.discover-section .section-title {
+  text-wrap: balance;
+}
+
+/* Без тіні: вона лягала б на сусідню картку */
+.discover-list .premium-card {
+  height: 100%;
+  box-shadow: none;
+}
+
+/* На планшеті дві картки в ряд, третя — на всю ширину під ними */
+@media (min-width: 600px) and (max-width: 1099px) {
+  .discover-list > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+
+  .discover-list > :nth-child(3) .premium-image {
+    aspect-ratio: 2 / 1;
+  }
+}

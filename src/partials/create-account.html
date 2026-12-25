@@ -1,0 +1,110 @@
+<section class="split-section js-create-account" id="create-account">
+  <picture class="split-cover">
+    <source
+      media="(min-width: 768px)"
+      srcset="./img/create-account/create-account-desktop-dawn.webp"
+    />
+    <img
+      class="split-image"
+      src="./img/create-account/create-account-mobile-dawn.webp"
+      alt=""
+      width="750"
+      height="464"
+      fetchpriority="high"
+    />
+  </picture>
+  <div class="split-content">
+    <div class="js-signup">
+      <h1 class="split-title">Create Account</h1>
+      <p class="split-text lead">
+        Welcome! Enter your details and start creating, collecting and selling
+        NFTs.
+      </p>
+      <form class="create-account-form js-signup-form" novalidate>
+        <div>
+          <div class="create-account-field">
+            <svg class="create-account-icon" aria-hidden="true">
+              <use href="./img/icons.svg#icon-user"></use>
+            </svg>
+            <input
+              class="create-account-input"
+              name="username"
+              type="text"
+              autocomplete="username"
+              placeholder="Username"
+              aria-label="Username"
+              aria-describedby="username-error"
+            />
+          </div>
+          <p class="field-error" id="username-error"></p>
+        </div>
+        <div>
+          <div class="create-account-field">
+            <svg class="create-account-icon" aria-hidden="true">
+              <use href="./img/icons.svg#icon-envelope"></use>
+            </svg>
+            <input
+              class="create-account-input"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="Email Address"
+              aria-label="Email Address"
+              aria-describedby="email-error"
+            />
+          </div>
+          <p class="field-error" id="email-error"></p>
+        </div>
+        <div>
+          <div class="create-account-field">
+            <svg class="create-account-icon" aria-hidden="true">
+              <use href="./img/icons.svg#icon-lock"></use>
+            </svg>
+            <input
+              class="create-account-input"
+              name="password"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Password"
+              aria-label="Password"
+              aria-describedby="password-error"
+            />
+          </div>
+          <p class="field-error" id="password-error"></p>
+        </div>
+        <div>
+          <div class="create-account-field">
+            <svg class="create-account-icon" aria-hidden="true">
+              <use href="./img/icons.svg#icon-lock"></use>
+            </svg>
+            <input
+              class="create-account-input"
+              name="confirm"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Confirm Password"
+              aria-label="Confirm Password"
+              aria-describedby="confirm-error"
+            />
+          </div>
+          <p class="field-error" id="confirm-error"></p>
+        </div>
+        <button class="button create-account-button" type="submit">
+          Create account
+        </button>
+      </form>
+    </div>
+    <div class="js-profile" hidden>
+      <h1 class="split-title">Hi, <span class="js-profile-name"></span></h1>
+      <p class="split-text lead">
+        You're signed in as <span class="js-profile-email"></span>.
+      </p>
+      <div class="split-buttons">
+        <a class="button" href="./marketplace.html">Browse Marketplace</a>
+        <button class="button button-outline js-sign-out" type="button">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

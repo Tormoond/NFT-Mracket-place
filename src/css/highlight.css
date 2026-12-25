@@ -1,0 +1,90 @@
+.highlight-section {
+  margin-top: 20px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.highlight-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent 30%, var(--cards-color));
+}
+
+.highlight-image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.highlight-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 30px;
+  min-height: 590px;
+  padding: 40px 0;
+}
+
+.highlight-artist {
+  padding: 10px 20px;
+  background-color: var(--cards-color);
+  border-radius: var(--radius);
+}
+
+.highlight-title {
+  margin-top: 30px;
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.highlight-countdown {
+  padding: 30px;
+  background-color: color-mix(in srgb, var(--background) 62%, transparent);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+}
+
+@media (min-width: 768px) {
+  .highlight-section {
+    margin-top: 40px;
+  }
+
+  .highlight-container {
+    display: grid;
+    grid-template-columns: 1fr 295px;
+    align-content: end;
+    min-height: 630px;
+    padding: 60px 0;
+  }
+
+  .highlight-countdown {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: end;
+  }
+
+  .highlight-button {
+    justify-self: start;
+  }
+}
+
+@media (min-width: 1280px) {
+  .highlight-section {
+    margin-top: 0;
+  }
+
+  .highlight-container {
+    min-height: 640px;
+  }
+
+  .highlight-title {
+    font-size: 51px;
+    line-height: 1.1;
+  }
+}

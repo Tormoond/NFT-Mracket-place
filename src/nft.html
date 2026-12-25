@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Artwork details, auction and bids." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NFT | NFT Marketplace" />
+    <meta
+      property="og:description"
+      content="Artwork details, auction and bids."
+    />
+    <load src="partials/head-links.html" />
+    <title>NFT | NFT Marketplace</title>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body>
+    <load src="partials/header.html" />
+
+    <main id="main">
+      <div class="js-page-content js-nft-page">
+        <load src="partials/nft-details.html" />
+        <load src="partials/nft-more.html" />
+        <load src="partials/bid-dialog.html" />
+      </div>
+      <div class="js-not-found" hidden>
+        <load src="partials/not-found.html" />
+      </div>
+    </main>
+
+    <load src="partials/footer.html" />
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

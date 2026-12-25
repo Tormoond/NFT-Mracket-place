@@ -1,0 +1,123 @@
+<svg class="how-it-works-image js-how-it-works-image" viewBox="0 0 250 250" width="250" height="250" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<!-- Гаманець відмикається, картка вистрибує й підключається -->
+<defs>
+  <linearGradient id="wallet-disc" gradientUnits="userSpaceOnUse" x1="49.9" y1="20.8" x2="208.9" y2="53.9">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--cards-color, #12313d)" />
+  </linearGradient>
+  <radialGradient id="wallet-glow" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(157.6 130.6) scale(115.6 140.3)">
+    <stop offset="0" stop-color="var(--accent, #ff8a4a)" stop-opacity="0.45" />
+    <stop offset="0.2" stop-color="var(--accent, #ff8a4a)" stop-opacity="0.39" />
+    <stop offset="0.4" stop-color="var(--accent, #ff8a4a)" stop-opacity="0.24" />
+    <stop offset="0.6" stop-color="var(--accent, #ff8a4a)" stop-opacity="0.09" />
+    <stop offset="0.8" stop-color="var(--accent, #ff8a4a)" stop-opacity="0.02" />
+    <stop offset="1" stop-color="var(--accent, #ff8a4a)" stop-opacity="0" />
+  </radialGradient>
+  <linearGradient id="wallet-star" gradientUnits="userSpaceOnUse" x1="204.4" y1="198.5" x2="217.8" y2="209">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--main, #f7efdd)" />
+  </linearGradient>
+  <linearGradient id="wallet-left" gradientUnits="userSpaceOnUse" x1="52.9" y1="213.3" x2="52.4" y2="226.6">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--main, #f7efdd)" />
+  </linearGradient>
+  <linearGradient id="wallet-right" gradientUnits="userSpaceOnUse" x1="209.4" y1="60.9" x2="222.6" y2="60.2">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--main, #f7efdd)" />
+  </linearGradient>
+  <linearGradient id="wallet-strap" gradientUnits="userSpaceOnUse" x1="159" y1="121.4" x2="191.7" y2="127.1">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--cards-color, #12313d)" />
+  </linearGradient>
+  <linearGradient id="wallet-back" gradientUnits="userSpaceOnUse" x1="137.5" y1="203.7" x2="102.2" y2="134.3">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--cards-color, #12313d)" />
+  </linearGradient>
+  <linearGradient id="wallet-card" gradientUnits="userSpaceOnUse" x1="79.7" y1="85.1" x2="164.8" y2="77.7">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--accent, #ff8a4a)" />
+  </linearGradient>
+  <linearGradient id="wallet-circle" gradientUnits="userSpaceOnUse" x1="145.2" y1="105.5" x2="154.1" y2="104">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--accent, #ff8a4a)" />
+  </linearGradient>
+  <linearGradient id="wallet-circle-dark" gradientUnits="userSpaceOnUse" x1="150.5" y1="103.5" x2="159.4" y2="101.9">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--cards-color, #12313d)" />
+  </linearGradient>
+  <linearGradient id="wallet-chip" gradientUnits="userSpaceOnUse" x1="78.9" y1="94.7" x2="94.9" y2="93.1">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--cards-color, #12313d)" />
+  </linearGradient>
+  <linearGradient id="wallet-line" gradientUnits="userSpaceOnUse" x1="95.2" y1="125.4" x2="101.2" y2="133.9">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--accent, #ff8a4a)" />
+  </linearGradient>
+  <linearGradient id="wallet-line-short" gradientUnits="userSpaceOnUse" x1="95" y1="130.4" x2="101.6" y2="138">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--accent, #ff8a4a)" />
+  </linearGradient>
+  <linearGradient id="wallet-inner" gradientUnits="userSpaceOnUse" x1="84.2" y1="139.5" x2="165.9" y2="161">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset="1" stop-color="var(--cards-color, #12313d)" />
+  </linearGradient>
+  <linearGradient id="wallet-front" gradientUnits="userSpaceOnUse" x1="145.2" y1="161" x2="3.6" y2="93">
+    <stop offset="0" stop-color="var(--teal, #2f8ca1)" />
+    <stop offset=".667" stop-color="var(--main, #f7efdd)" />
+  </linearGradient>
+  <clipPath id="wallet-card-clip"><path d="m150.59 62.83 17.85 46.13a5 5 0 0 1-2.86 6.48l-73.18 28.3a5 5 0 0 1-6.47-2.86L68.08 94.75c-.93-2.4.26-5.1 2.66-6.03l73.82-28.55c2.4-.93 5.1.26 6.03 2.66" /></clipPath>
+</defs>
+<circle cx="125" cy="125" r="104.2" fill="url(#wallet-disc)" />
+<ellipse class="how-it-works-glow" cx="157.6" cy="130.6" rx="115.6" ry="140.3" fill="url(#wallet-glow)" />
+<g class="how-it-works-shapes">
+<path class="how-it-works-shape" d="M117.84 40.38a3.16 3.16 0 1 0 0-6.31 3.16 3.16 0 0 0 0 6.31m0 2.37a5.52 5.52 0 1 0 0-11.05 5.52 5.52 0 0 0 0 11.05" fill="var(--main, #f7efdd)" fill-rule="evenodd" />
+<path class="how-it-works-shape" d="M42.66 185.3a3.16 3.16 0 1 0 0-6.3 3.16 3.16 0 0 0 0 6.3m0 2.38a5.52 5.52 0 1 0 0-11.05 5.52 5.52 0 0 0 0 11.05" fill="var(--main, #f7efdd)" fill-rule="evenodd" />
+<path class="how-it-works-shape" d="M215.67 178.06a3.16 3.16 0 1 0 0-6.31 3.16 3.16 0 0 0 0 6.31m0 2.37a5.52 5.52 0 1 0 0-11.05 5.52 5.52 0 0 0 0 11.05" fill="var(--main, #f7efdd)" fill-rule="evenodd" />
+<path class="how-it-works-shape" d="M66.48 54.52c.23-.96 1.6-.96 1.83 0l.78 3.23c.08.35.35.62.7.7l3.23.78c.96.23.96 1.6 0 1.83l-3.24.78a1 1 0 0 0-.69.7l-.78 3.23c-.23.97-1.6.97-1.83 0l-.78-3.23a1 1 0 0 0-.7-.7l-3.23-.78c-.97-.23-.97-1.6 0-1.83l3.23-.78a1 1 0 0 0 .7-.7z" fill="var(--main, #f7efdd)" />
+<path class="how-it-works-shape" d="M200.45 196.19c.25-1.06 1.75-1.06 2 0l.86 3.54c.1.38.39.68.77.77l3.54.85c1.06.26 1.06 1.75 0 2.01l-3.54.86c-.38.09-.68.38-.77.76l-.85 3.54c-.26 1.06-1.76 1.06-2.01 0l-.86-3.54c-.09-.38-.38-.67-.76-.76l-3.55-.86c-1.05-.26-1.05-1.75 0-2l3.55-.87c.38-.09.67-.38.76-.76z" fill="url(#wallet-star)" />
+<path class="how-it-works-shape" d="M51.66 209.45c1.2-.19 2.16.99 1.72 2.13l-2.92 7.65a1.58 1.58 0 0 1-2.7.44l-5.17-6.37a1.58 1.58 0 0 1 .97-2.55z" fill="url(#wallet-left)" />
+<path class="how-it-works-shape" d="M205.6 62.5a1.58 1.58 0 0 1 1.95-1.9l7.9 2.22c1.17.32 1.54 1.8.67 2.64l-5.87 5.73c-.87.85-2.33.44-2.63-.74z" fill="url(#wallet-right)" />
+</g>
+<g class="how-it-works-float">
+<g class="how-it-works-strap">
+<path d="m179.32 117.5-17.11 3.32a8.98 8.98 0 1 0 3.42 17.63l17.12-3.33a8.98 8.98 0 1 0-3.43-17.63" fill="url(#wallet-strap)" />
+<path d="M186.04 126.27a4.02 4.02 0 1 0-8.02-.31 4.02 4.02 0 0 0 8.02.31" fill="#f0e6d0" />
+<path d="M182.45 128.27a2.2 2.2 0 1 0-.84-4.31 2.2 2.2 0 0 0 .84 4.31" fill="#e0d3b8" />
+</g>
+<g class="how-it-works-wallet">
+<path d="M152.18 90.44 64.8 107.43a9.06 9.06 0 0 0-7.16 10.62l11.8 60.74a9.06 9.06 0 0 0 10.62 7.16l87.39-16.99a9.06 9.06 0 0 0 7.16-10.62l-11.8-60.73a9.06 9.06 0 0 0-10.63-7.17" fill="url(#wallet-back)" />
+</g>
+<g class="how-it-works-credit">
+<path d="m150.59 62.83 17.85 46.13a5 5 0 0 1-2.86 6.48l-73.18 28.3a5 5 0 0 1-6.47-2.86L68.08 94.75c-.93-2.4.26-5.1 2.66-6.03l73.82-28.55c2.4-.93 5.1.26 6.03 2.66" fill="url(#wallet-card)" />
+<path d="M154.02 107.06a4.6 4.6 0 1 1-8.58 3.32 4.6 4.6 0 0 1 8.58-3.32" fill="url(#wallet-circle)" />
+<path d="M159.31 105.01a4.6 4.6 0 1 1-8.6 3.32 4.6 4.6 0 0 1 8.6-3.32" fill="url(#wallet-circle-dark)" />
+<path d="m90.13 90.33-11.98 4.63a1.9 1.9 0 0 0-1.08 2.43l2.8 7.2a1.9 1.9 0 0 0 2.42 1.08l11.99-4.64a1.9 1.9 0 0 0 1.07-2.43l-2.79-7.2a1.9 1.9 0 0 0-2.43-1.07" fill="url(#wallet-chip)" />
+<path d="m144.7 75.96-7.01 2.71a3.15 3.15 0 0 1-2.27-5.87l7.01-2.71a3.15 3.15 0 0 1 2.27 5.87" fill="var(--main, #f7efdd)" />
+<path d="m128.83 75.35-17.62 6.82a1.03 1.03 0 1 0 .75 1.92l17.61-6.81a1.03 1.03 0 0 0-.74-1.93" fill="var(--cards-color, #12313d)" />
+<text class="how-it-works-digits" transform="translate(84.3 121) rotate(-21.2)" fill="var(--main, #f7efdd)">1234 5678 9012 3456</text>
+<path d="m128.04 112.69-39.19 15.15.75 1.93 39.18-15.16z" fill="url(#wallet-line)" />
+<path d="M118.25 121.4 90.5 132.11l.74 1.93L119 123.32z" fill="url(#wallet-line-short)" />
+<g clip-path="url(#wallet-card-clip)"><path class="how-it-works-glint" d="M47.6 102.8 59.7 98.1 79.3 148.8 67.2 153.5Z" fill="var(--main, #f7efdd)" /></g>
+<g class="how-it-works-waves" stroke="var(--main, #f7efdd)" stroke-width="3.2" stroke-linecap="round">
+<path class="how-it-works-wave" d="M167.3 72.1A9 9 0 0 1 171.5 82.9" />
+<path class="how-it-works-wave" d="M170.7 66A16 16 0 0 1 178.1 85.2" />
+<path class="how-it-works-wave" d="M174.1 59.8A23 23 0 0 1 184.8 87.4" />
+</g>
+</g>
+<g class="how-it-works-wallet">
+<path d="m161.1 124.54-91.8 17.84 7.14 36.75 91.81-17.84z" fill="url(#wallet-inner)" />
+<path d="m161.1 124.54-91.8 17.84 7.14 36.75 91.81-17.84z" fill="black" opacity="0.2" />
+<path d="m169.59 183.29-90.45 4.57a9.06 9.06 0 0 1-9.35-7.31l-13.02-66.99a1.96 1.96 0 0 1 2.77-2.14c1.68.8 3.56 1.15 5.42.99l81.26-6.95a9.06 9.06 0 0 1 9.66 7.3z" fill="url(#wallet-front)" />
+<path d="M150.37 150.3c2.1-.41 3.44-2.69 2.97-5.08s-2.55-4.01-4.65-3.6-3.44 2.68-2.97 5.08 2.55 4 4.65 3.6" fill="#f0e6d0" />
+<path d="M151.3 145.61c.22 1.12-.4 2.17-1.38 2.36-.97.2-1.94-.56-2.16-1.67s.4-2.17 1.38-2.36c.98-.2 1.95.56 2.16 1.67" fill="#e0d3b8" />
+</g>
+<g class="how-it-works-check">
+<circle class="how-it-works-ripple" cx="170" cy="48" r="14" stroke="var(--accent, #ff8a4a)" stroke-width="2.5" />
+<g class="how-it-works-badge">
+<circle cx="170" cy="48" r="14" fill="var(--accent, #ff8a4a)" />
+<path class="how-it-works-tick" d="M163.6 48.4 168.3 53 176.8 43.6" pathLength="1" stroke="var(--background, #081820)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+<path class="how-it-works-snap" d="M188.8 114.2 193 106.9M195.9 124.8 204.3 124M192 135.9 197.8 142" stroke="var(--accent, #ff8a4a)" stroke-width="3" stroke-linecap="round" />
+</g>
+</svg>

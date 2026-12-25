@@ -1,0 +1,82 @@
+.tabs-bar {
+  padding-top: 10px;
+  border-top: 1px solid var(--cards-color);
+}
+
+.tabs {
+  display: flex;
+}
+
+.tabs-button {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 60px;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+  transition: color 250ms ease;
+}
+
+.tabs-button:hover {
+  color: var(--soft);
+}
+
+.tabs-button.is-active {
+  color: var(--main);
+}
+
+/* Риска під активною вкладкою; між вкладками вона ковзає */
+.tabs-button.is-active::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background-color: var(--muted);
+}
+
+.tabs-count {
+  min-width: 32px;
+  text-align: center;
+  padding: 3px 8px;
+  background-color: var(--cards-color);
+  border-radius: var(--radius);
+  color: var(--main);
+  font: 400 12px / 1.4 var(--font-mono);
+}
+
+.is-active .tabs-count {
+  background-color: var(--line);
+}
+
+.tabs-long {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .tabs-button {
+    gap: 16px;
+  }
+
+  .tabs-count {
+    padding: 5px 10px;
+    font-size: 16px;
+  }
+
+  .tabs-long {
+    display: inline;
+  }
+
+  .tabs-short {
+    display: none;
+  }
+}
+
+@media (min-width: 1280px) {
+  .tabs-button {
+    font-size: 22px;
+  }
+}

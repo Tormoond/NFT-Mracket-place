@@ -1,0 +1,17 @@
+.artist-works-panel {
+  min-height: 320px;
+  padding: 40px 0 50px;
+  background-color: var(--cards-color);
+}
+
+@media (max-width: 767px) {
+  .artist-works-tabs .tabs-count {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .artist-works-panel {
+    padding: 80px 0;
+  }
+}

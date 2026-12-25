@@ -1,0 +1,55 @@
+<section class="artist-works-section" id="artist-works">
+  <h2 class="visually-hidden">Works</h2>
+  <div class="tabs-bar">
+    <div
+      class="container tabs artist-works-tabs js-artist-tabs"
+      role="tablist"
+      aria-label="Works"
+    >
+      <button
+        class="tabs-button is-active"
+        type="button"
+        role="tab"
+        id="artist-panel-created"
+        data-tab="created"
+        aria-controls="artist-panel"
+        aria-selected="true"
+        tabindex="0"
+      >
+        Created<span class="tabs-count"></span>
+      </button>
+      <button
+        class="tabs-button"
+        type="button"
+        role="tab"
+        id="artist-panel-owned"
+        data-tab="owned"
+        aria-controls="artist-panel"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Owned<span class="tabs-count"></span>
+      </button>
+      <button
+        class="tabs-button"
+        type="button"
+        role="tab"
+        id="artist-panel-collection"
+        data-tab="collection"
+        aria-controls="artist-panel"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Collection<span class="tabs-count"></span>
+      </button>
+    </div>
+  </div>
+  <div class="artist-works-panel" id="artist-panel" role="tabpanel">
+    <div class="container">
+      <ul class="card-grid js-artist-list"></ul>
+      <div class="empty-state js-artist-empty" hidden>
+        <p class="empty-state-title">Nothing here yet</p>
+      </div>
+    </div>
+  </div>
+</section>

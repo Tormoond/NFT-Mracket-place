@@ -1,0 +1,16 @@
+.catalog-panel {
+  min-height: 320px;
+  padding: 40px 0 50px;
+  background-color: var(--cards-color);
+}
+
+.catalog-button {
+  display: flex;
+  margin: 40px auto 0;
+}
+
+@media (min-width: 768px) {
+  .catalog-panel {
+    padding: 60px 0 80px;
+  }
+}

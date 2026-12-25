@@ -1,0 +1,99 @@
+.bid-dialog {
+  width: min(440px, calc(100% - 40px));
+  margin: auto;
+  padding: 0;
+  background-color: var(--cards-color);
+  border: none;
+  border-radius: var(--radius);
+  color: var(--main);
+  translate: 0 40px;
+}
+
+.bid-dialog::backdrop {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+/* Вікно плавно з'являється й зникає; старий браузер перемкне його одразу */
+.bid-dialog,
+.bid-dialog::backdrop {
+  opacity: 0;
+  transition: opacity 250ms ease, translate 350ms ease,
+    overlay 350ms allow-discrete, display 350ms allow-discrete;
+}
+
+.bid-dialog[open],
+.bid-dialog[open]::backdrop {
+  opacity: 1;
+  translate: none;
+}
+
+@starting-style {
+  .bid-dialog[open],
+  .bid-dialog[open]::backdrop {
+    opacity: 0;
+  }
+
+  .bid-dialog[open] {
+    translate: 0 40px;
+  }
+}
+
+.bid-dialog-body {
+  position: relative;
+  display: grid;
+  gap: 20px;
+  padding: 30px;
+}
+
+.bid-dialog-close {
+  position: absolute;
+  top: 20px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.bid-dialog-title {
+  padding-right: 40px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.bid-dialog-price {
+  font-family: var(--font-mono);
+}
+
+.bid-dialog-label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.bid-dialog-input {
+  width: 100%;
+  height: 46px;
+  padding: 0 20px;
+  background-color: var(--main);
+  border: none;
+  border-radius: var(--radius);
+  color: var(--background);
+}
+
+.bid-dialog-input::placeholder {
+  color: var(--placeholder);
+}
+
+.bid-dialog-button {
+  display: flex;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.bid-dialog-note {
+  margin-top: 14px;
+  color: var(--soft);
+  font-size: 14px;
+}

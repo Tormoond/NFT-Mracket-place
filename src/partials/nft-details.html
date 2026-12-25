@@ -1,0 +1,67 @@
+<section class="nft-details-section" id="nft-details">
+  <div class="nft-cover js-nft-cover"></div>
+  <div class="container nft-details-container">
+    <div>
+      <h1 class="page-title js-nft-title"></h1>
+      <p class="nft-details-date lead js-nft-date"></p>
+    </div>
+    <aside class="nft-details-auction" aria-label="Auction">
+      <div class="countdown js-countdown" role="timer">
+        <p class="countdown-label">Auction ends in:</p>
+        <div class="countdown-row">
+          <div><span class="countdown-value js-hours">00</span>Hours</div>
+          <span class="countdown-colon" aria-hidden="true">:</span>
+          <div><span class="countdown-value js-minutes">00</span>Minutes</div>
+          <span class="countdown-colon" aria-hidden="true">:</span>
+          <div><span class="countdown-value js-seconds">00</span>Seconds</div>
+        </div>
+      </div>
+      <dl class="nft-details-prices">
+        <div>
+          <dt>Price</dt>
+          <dd class="js-nft-price"></dd>
+        </div>
+        <div>
+          <dt>Highest Bid</dt>
+          <dd class="js-nft-highest-bid"></dd>
+        </div>
+      </dl>
+      <button class="button js-open-bid" type="button">Place Bid</button>
+    </aside>
+    <div class="nft-details-info">
+      <div>
+        <h2 class="info-label">Created By</h2>
+        <div class="js-nft-artist"></div>
+      </div>
+      <div>
+        <h2 class="info-label">Description</h2>
+        <p class="nft-details-description lead js-nft-description"></p>
+      </div>
+      <div>
+        <h2 class="info-label">Details</h2>
+        <a
+          class="nft-details-link"
+          href="https://etherscan.io/"
+          target="_blank"
+          rel="noreferrer"
+          ><svg class="nft-details-icon" aria-hidden="true">
+            <use href="./img/icons.svg#icon-globe"></use></svg
+          >View on Etherscan</a
+        >
+        <a
+          class="nft-details-link js-nft-original"
+          href="./"
+          target="_blank"
+          rel="noreferrer"
+          ><svg class="nft-details-icon" aria-hidden="true">
+            <use href="./img/icons.svg#icon-globe"></use></svg
+          >View Original</a
+        >
+      </div>
+      <div>
+        <h2 class="info-label">Tags</h2>
+        <ul class="nft-details-tags js-nft-tags"></ul>
+      </div>
+    </div>
+  </div>
+</section>

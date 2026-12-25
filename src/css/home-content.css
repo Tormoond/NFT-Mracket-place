@@ -1,0 +1,15 @@
+/* Шар із рештою головної: під час прокручування наїжджає на закріплений hero */
+.home-content {
+  position: relative;
+  z-index: 1;
+  background-color: var(--background);
+  border-top: 1px solid var(--line);
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45);
+}
+
+@media (min-width: 768px) {
+  .home-content {
+    border-radius: 48px 48px 0 0;
+  }
+}
