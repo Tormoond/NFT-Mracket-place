@@ -1,6 +1,11 @@
 import { findArtist } from './data';
 import { formatEth, formatWeth } from './format';
-import { getAvatarImage, getNftImage, getSmallNftImage } from './images';
+import {
+  getAvatarImage,
+  getNftImage,
+  getNftSrcset,
+  getSmallNftImage,
+} from './images';
 import { getHighestBid } from './storage';
 
 // Ширина картки в сітці: 1, 2 або 3 колонки
@@ -10,7 +15,7 @@ const CARD_SIZES =
 /** Перші картки на екрані вантажимо одразу, решту — під час прокручування. */
 const createImageAttributes = (id, isPriority, sizes = CARD_SIZES) => `
   src="${getNftImage(id)}"
-  srcset="${getSmallNftImage(id)} 330w, ${getNftImage(id)} 660w"
+  srcset="${getNftSrcset(id)}"
   sizes="${sizes}"
   ${isPriority ? 'fetchpriority="high"' : 'loading="lazy"'}`;
 
@@ -29,12 +34,18 @@ const createPrices = nft => `
     <div><dt>Highest Bid</dt><dd>${formatWeth(getHighestBid(nft))}</dd></div>
   </dl>`;
 
+/*
+ * Фото в рамці .js-live-cover оживає, якщо робота має свій світ
+ * (live-worlds.js): і на картці роботи, і на обкладинці колекції.
+ */
 export const createNftCard = (nft, { isPriority } = {}) => `
   <li class="nft-card" style="--item: nft-${nft.id}">
-    <img class="nft-card-image" data-nft="${nft.id}" ${createImageAttributes(
-  nft.id,
-  isPriority
-)} alt="" width="660" height="590" />
+    <div class="nft-card-cover js-live-cover" data-nft="${nft.id}">
+      <img class="nft-card-image scene-photo" ${createImageAttributes(
+        nft.id,
+        isPriority
+      )} alt="" width="660" height="590" />
+    </div>
     <div class="nft-card-body">
       <h3 class="nft-card-title">
         <a class="card-link" href="./nft.html?id=${nft.id}">${nft.title}</a>
@@ -56,7 +67,7 @@ export const createPremiumCard = (
     <div class="premium-cover js-premium-cover" data-nft="${
       nft.id
     }" data-order="${order}">
-      <img class="premium-image" ${createImageAttributes(
+      <img class="premium-image scene-photo" ${createImageAttributes(
         nft.id,
         isPriority,
         sizes
@@ -78,10 +89,12 @@ export const createCollectionCard = (collection, { isPriority } = {}) => {
   );
   return `
   <li class="collection-card" style="--item: collection-${collection.id}">
-    <img class="collection-card-main" ${createImageAttributes(
-      main,
-      isPriority
-    )} alt="" width="330" height="330" />
+    <div class="collection-card-cover js-live-cover" data-nft="${main}">
+      <img class="collection-card-main scene-photo" ${createImageAttributes(
+        main,
+        isPriority
+      )} alt="" width="330" height="330" />
+    </div>
     <div class="collection-card-thumbs">
       ${thumbs
         .map(

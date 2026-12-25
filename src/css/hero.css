@@ -49,6 +49,7 @@
 .hero-container {
   display: grid;
   padding: 40px 0;
+  text-align: center;
 }
 
 .hero-title {
@@ -70,6 +71,7 @@
   position: relative;
   isolation: isolate;
   margin-top: 40px;
+  text-align: left;
   background-color: var(--cards-color);
   border-radius: var(--radius);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
@@ -105,7 +107,7 @@
   opacity: 0;
 }
 
-.hero-cover:not(.is-live) .hero-scene {
+:not(.is-live) > .hero-scene {
   visibility: hidden;
 }
 
@@ -130,48 +132,59 @@
   margin-top: 40px;
 }
 
+/* Планшет: одна колонка посередині */
 @media (min-width: 768px) {
   .hero-container {
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto auto 1fr;
-    column-gap: 30px;
-    padding: 80px 0 40px;
+    justify-items: center;
+    padding: 60px 0;
   }
 
   .hero-title {
-    font-size: 38px;
-    line-height: 1.2;
+    font-size: 51px;
+    line-height: 1.15;
   }
 
-  .hero-text,
-  .hero-button,
-  .hero-stats {
+  .hero-text {
+    max-width: 480px;
     margin-top: 20px;
   }
 
   .hero-card {
-    grid-area: 1 / 2 / 5 / 3;
-    align-self: start;
-    margin-top: 0;
+    width: min(100%, 510px);
   }
 
   .hero-image {
-    aspect-ratio: 330 / 221;
+    aspect-ratio: 510 / 340;
   }
 
-  .hero-button {
-    justify-self: start;
+  .hero-stats {
+    width: min(100%, 510px);
   }
 }
 
 @media (min-width: 1280px) {
   .hero-container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto 1fr;
+    justify-items: start;
+    column-gap: 30px;
     padding: 80px 0;
+    text-align: left;
   }
 
   .hero-title {
     font-size: 67px;
     line-height: 1.1;
+  }
+
+  .hero-text {
+    max-width: none;
+  }
+
+  .hero-card {
+    grid-area: 1 / 2 / 5 / 3;
+    width: 100%;
+    margin-top: 0;
   }
 
   .hero-image {

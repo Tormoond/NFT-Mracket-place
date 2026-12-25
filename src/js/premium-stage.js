@@ -52,7 +52,7 @@ export const swing = (target, property, duration) =>
     });
 
 /** Безшовний хмарний шум: чотири незалежні канали, по чотири октави. */
-const createNoise = () => {
+export const createNoise = () => {
   const data = new Uint8Array(NOISE_SIZE * NOISE_SIZE * 4);
   const smooth = value => value * value * (3 - 2 * value);
 
@@ -98,16 +98,30 @@ const createNoise = () => {
 
 let noise;
 
-const loadTexture = async url => {
+const loadBitmap = async (url, shrink) => {
   const response = await fetch(url);
   if (!response.ok) throw new Error(`No image: ${url}`);
 
   // Картинку розпаковує окремий потік, тож прокручування не смикається
-  const bitmap = await createImageBitmap(await response.blob(), {
+  const options = {
     premultiplyAlpha: 'premultiply',
     colorSpaceConversion: 'none',
+  };
+  const bitmap = await createImageBitmap(await response.blob(), options);
+  if (shrink === 1) return bitmap;
+
+  const smallBitmap = await createImageBitmap(bitmap, {
+    ...options,
+    resizeWidth: Math.round(bitmap.width / shrink),
+    resizeHeight: Math.round(bitmap.height / shrink),
+    resizeQuality: 'high',
   });
-  const texture = new Texture(bitmap);
+  bitmap.close();
+  return smallBitmap;
+};
+
+const loadTexture = async (url, shrink) => {
+  const texture = new Texture(await loadBitmap(url, shrink));
   texture.flipY = false;
   // За краєм картини — її віддзеркалення: під час руху шарів краю не видно
   texture.wrapS = MirroredRepeatWrapping;
@@ -116,12 +130,17 @@ const loadTexture = async url => {
   return texture;
 };
 
-export const loadTextures = async images =>
+/**
+ * @param {object} images назва картинки → її адреса
+ * @param {number} [shrink] у скільки разів зменшити: маленькій картці велика
+ * картинка лише займала б відеопам'ять
+ */
+export const loadTextures = async (images, shrink = 1) =>
   Object.fromEntries(
     await Promise.all(
       Object.entries(images).map(async ([name, url]) => [
         name,
-        await loadTexture(url),
+        await loadTexture(url, shrink),
       ])
     )
   );
@@ -171,11 +190,14 @@ export const createStage = textures => {
     uWake: { value: 0 },
     uView: { value: new Vector2() },
     uCursor: { value: new Vector2(9999, 9999) },
+    uSize: { value: new Vector2(1, 1) },
     uCenter: { value: new Vector2() },
     uFrame: { value: new Vector2() },
     uCorner: { value: new Vector4(1, 1, 1, 1) },
     uCut: { value: 0 },
-    uFade: { value: 1 },
+    uBleed: { value: new Vector4() },
+    uShade: { value: new Vector4() },
+    uPixel: { value: 1 },
     uLod: { value: 0 },
     uAspect: { value: 1 },
   };

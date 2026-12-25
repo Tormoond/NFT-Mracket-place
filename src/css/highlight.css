@@ -2,24 +2,46 @@
   margin-top: 20px;
   position: relative;
   isolation: isolate;
-  overflow: hidden;
 }
 
-.highlight-section::before {
-  content: '';
+.highlight-cover {
   position: absolute;
   inset: 0;
   z-index: -1;
+  background-color: var(--cards-color); /* у цей колір переходить низ картини */
+}
+
+.highlight-photo {
+  position: absolute;
+  inset: 0;
+}
+
+.highlight-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
   background: linear-gradient(transparent 30%, var(--cards-color));
 }
 
 .highlight-image {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Спори висипаються за нижній край секції */
+.highlight-cover .premium-scene {
+  --bleed: 0px;
+  height: calc(100% + 110px);
+}
+
+/* Наближається саме фото, а тінь на ньому стоїть */
+.highlight-cover.is-drifting .highlight-photo {
+  animation: none;
+}
+
+.highlight-cover.is-drifting .highlight-image {
+  animation: scene-drift 14s ease-in-out infinite alternate;
 }
 
 .highlight-container {
@@ -29,6 +51,7 @@
   gap: 30px;
   min-height: 590px;
   padding: 40px 0;
+  text-align: center;
 }
 
 .highlight-artist {
@@ -57,20 +80,13 @@
   }
 
   .highlight-container {
-    display: grid;
-    grid-template-columns: 1fr 295px;
-    align-content: end;
+    align-items: center;
     min-height: 630px;
     padding: 60px 0;
   }
 
   .highlight-countdown {
-    grid-area: 1 / 2 / 3 / 3;
-    align-self: end;
-  }
-
-  .highlight-button {
-    justify-self: start;
+    width: 295px;
   }
 }
 
@@ -80,7 +96,21 @@
   }
 
   .highlight-container {
+    display: grid;
+    grid-template-columns: 1fr 295px;
+    align-content: end;
+    align-items: stretch;
     min-height: 640px;
+    text-align: left;
+  }
+
+  .highlight-countdown {
+    grid-area: 1 / 2 / 3 / 3;
+    align-self: end;
+  }
+
+  .highlight-button {
+    justify-self: start;
   }
 
   .highlight-title {

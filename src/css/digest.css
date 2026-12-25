@@ -38,3 +38,9 @@
     aspect-ratio: 425 / 310;
   }
 }
+
+@media (max-width: 1279px) {
+  .digest-card {
+    text-align: center;
+  }
+}

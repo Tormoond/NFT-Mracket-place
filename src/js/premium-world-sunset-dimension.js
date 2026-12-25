@@ -22,6 +22,8 @@ export const images = {
     .href,
 };
 
+export const detail = 2; // пікселів картинки на один піксель картини
+
 const SHIP_Z = -30;
 const SHIP = [336, 330];
 
@@ -120,10 +122,10 @@ const shipFragment = {
 const manFragment = {
   head: ring,
   body: /* glsl */ `
-    float depth = textureLod(uMap, toUv(point), 3.6).a;
+    float depth = blur(point, 3.6).a;
     color = layer(point + uView * vec2(5.0, 3.0) * depth);
     // Постать проти світла: сяє лише обрис
-    float body = textureLod(uMap, toUv(point), 3.0).a;
+    float body = blur(point, 3.0).a;
     float edge = color.a * (1.0 - smoothstep(0.5, 0.98, body));
     color.rgb += mix(vec3(0.3, 0.9, 0.85), vec3(1.0, 0.66, 0.3), uOpen) * edge * (0.12 * uWake + uOpen * 0.75);
     color.rgb = min(color.rgb, vec3(color.a));

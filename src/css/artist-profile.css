@@ -51,10 +51,6 @@
     height: 280px;
   }
 
-  .artist-avatar {
-    margin-left: 0;
-  }
-
   .artist-actions {
     flex-direction: row;
   }
@@ -64,7 +60,26 @@
   }
 
   .artist-stats {
+    width: 100%;
     max-width: 510px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .artist-container {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .artist-actions,
+  .artist-stats {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .artist-links .social-list {
+    justify-content: center;
+    margin-left: 0;
   }
 }
 
@@ -75,6 +90,10 @@
 
   .artist-container {
     grid-template-columns: 1fr auto;
+  }
+
+  .artist-avatar {
+    margin-left: 0;
   }
 
   .artist-container > * {

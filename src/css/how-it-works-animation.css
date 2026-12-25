@@ -5,7 +5,7 @@
  * одною — крок перший, другий, третій. Координати — у пікселях малюнка 250×250.
  */
 .how-it-works-image {
-  --story: 10s;
+  --story: 7s;
   --start: 0.7s;
 
   overflow: visible;
@@ -25,11 +25,11 @@
 
 @media (min-width: 768px) {
   .how-it-works-item:nth-child(2) {
-    --start: 2.6s;
+    --start: 2s;
   }
 
   .how-it-works-item:nth-child(3) {
-    --start: 4.4s;
+    --start: 3.3s;
   }
 }
 
@@ -70,7 +70,7 @@
 /* Уся річ легко гойдається в повітрі */
 .how-it-works-float {
   animation-name: how-it-works-float;
-  animation-duration: 5s;
+  animation-duration: calc(var(--story) / 2);
 }
 
 @keyframes how-it-works-float {
@@ -110,11 +110,11 @@
 }
 
 .how-it-works-wave:nth-child(2) {
-  animation-delay: calc(var(--start) + 0.15s);
+  animation-delay: calc(var(--start) + var(--story) * 0.015);
 }
 
 .how-it-works-wave:nth-child(3) {
-  animation-delay: calc(var(--start) + 0.3s);
+  animation-delay: calc(var(--start) + var(--story) * 0.03);
 }
 
 .how-it-works-ripple,
@@ -145,15 +145,15 @@
   transform-box: fill-box;
   transform-origin: center;
   animation-name: wallet-twinkle;
-  animation-duration: 5s;
+  animation-duration: calc(var(--story) / 2);
 }
 
 .how-it-works-shape:nth-child(3n + 2) {
-  animation-delay: calc(var(--start) + 1.7s);
+  animation-delay: calc(var(--start) + var(--story) / 6);
 }
 
 .how-it-works-shape:nth-child(3n) {
-  animation-delay: calc(var(--start) + 3.3s);
+  animation-delay: calc(var(--start) + var(--story) / 3);
 }
 
 @keyframes wallet-strap {
@@ -416,8 +416,6 @@
 .how-it-works-orbit {
   transform-origin: 125px 125px;
   animation-name: folder-orbit;
-  animation-duration: 48s;
-  animation-timing-function: linear;
 }
 
 .how-it-works-progress {
@@ -454,7 +452,7 @@
 }
 
 .how-it-works-tune > :nth-child(2) > .how-it-works-note {
-  animation-delay: calc(var(--start) + 0.8s);
+  animation-delay: calc(var(--start) + var(--story) * 0.08);
 }
 
 .how-it-works-bit {
@@ -480,8 +478,12 @@
 }
 
 @keyframes folder-orbit {
-  to {
-    transform: rotate(1turn);
+  25% {
+    transform: rotate(-9deg);
+  }
+
+  75% {
+    transform: rotate(9deg);
   }
 }
 
@@ -744,11 +746,11 @@
 /* ---------- 3. Візок продає роботу, збирає монети й їде по нову */
 .how-it-works-bubble {
   animation-name: cart-bubble;
-  animation-duration: 5s;
+  animation-duration: calc(var(--story) / 2);
 }
 
 .how-it-works-bubble:nth-child(even) {
-  animation-delay: calc(var(--start) - 2.5s);
+  animation-delay: calc(var(--start) - var(--story) / 4);
 }
 
 .how-it-works-ride {
@@ -783,11 +785,11 @@
 }
 
 .how-it-works-bill > :nth-child(4) > .how-it-works-line {
-  animation-delay: calc(var(--start) + 0.2s);
+  animation-delay: calc(var(--start) + var(--story) * 0.02);
 }
 
 .how-it-works-bill > :nth-child(5) > .how-it-works-line {
-  animation-delay: calc(var(--start) + 0.4s);
+  animation-delay: calc(var(--start) + var(--story) * 0.04);
 }
 
 .how-it-works-label {
@@ -811,11 +813,11 @@
 }
 
 .how-it-works-dot:nth-child(4) {
-  animation-delay: calc(var(--start) + 0.14s);
+  animation-delay: calc(var(--start) + var(--story) * 0.014);
 }
 
 .how-it-works-dot:nth-child(5) {
-  animation-delay: calc(var(--start) + 0.28s);
+  animation-delay: calc(var(--start) + var(--story) * 0.028);
 }
 
 /* Монета летить дугою: убік рівно, а вниз усе швидше */
@@ -836,7 +838,7 @@
 
 .how-it-works-lean > :nth-child(4) *,
 .how-it-works-lean > :nth-child(5) * {
-  animation-delay: calc(var(--start) + 0.5s);
+  animation-delay: calc(var(--start) + var(--story) * 0.05);
 }
 
 .how-it-works-lean > :nth-child(5) > * {
@@ -844,7 +846,7 @@
 }
 
 .how-it-works-lean > :nth-child(5) * {
-  animation-delay: calc(var(--start) + 1s);
+  animation-delay: calc(var(--start) + var(--story) * 0.1);
 }
 
 @keyframes cart-bubble {

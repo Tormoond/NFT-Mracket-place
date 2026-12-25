@@ -1,0 +1,69 @@
+/*
+ * Жива картина: рамка з фото .scene-photo, на якому оживає сцена Three.js
+ * (premium-scene.js). Без WebGL його накриває запис сцени (scene-recording.js).
+ */
+.scene-photo {
+  transition: opacity 600ms ease;
+}
+
+.is-live .scene-photo {
+  opacity: 0;
+}
+
+/* Полотно більше за фото: те, що ближче до глядача, вилітає за рамку */
+.premium-scene {
+  --bleed: 40px;
+  position: absolute;
+  top: calc(var(--bleed) * -1);
+  left: calc(var(--bleed) * -1);
+  z-index: -1;
+  width: calc(100% + var(--bleed) * 2);
+  height: calc(100% + var(--bleed) * 2);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.is-live .premium-scene {
+  visibility: visible;
+}
+
+.scene-recording {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 600ms ease;
+  pointer-events: none;
+}
+
+.is-playing .scene-recording {
+  opacity: 1;
+}
+
+.is-still .scene-recording {
+  visibility: hidden;
+}
+
+/* Немає ні WebGL, ні запису сцени: фото повільно наближається */
+.is-drifting {
+  overflow: hidden;
+}
+
+.is-drifting .scene-photo {
+  animation: scene-drift 14s ease-in-out infinite alternate;
+}
+
+@keyframes scene-drift {
+  to {
+    transform: scale(1.12) translate(-6px, 6px);
+  }
+}
+
+@media print {
+  .is-live .scene-photo {
+    opacity: 1;
+  }
+}

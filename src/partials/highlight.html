@@ -1,24 +1,59 @@
-<section
-  class="highlight-section"
-  id="highlight"
-  data-nft="magic-mushroom-0324"
->
-  <picture>
-    <source
-      media="(min-width: 1280px)"
-      srcset="./img/highlight/highlight-desktop.webp"
-    />
-    <source
-      media="(min-width: 768px)"
-      srcset="./img/highlight/highlight-tablet.webp"
-    />
-    <img
-      class="highlight-image"
-      src="./img/highlight/highlight-mobile.webp"
-      alt=""
-      loading="lazy"
-    />
-  </picture>
+<section class="highlight-section js-premium-area" id="highlight">
+  <!-- Фото оживає: js/premium-world-magic-mushroom-0324.js -->
+  <div class="highlight-cover js-premium-cover" data-nft="magic-mushroom-0324">
+    <picture class="highlight-photo scene-photo">
+      <source
+        media="(min-width: 1280px)"
+        srcset="
+          ./img/highlight/highlight-desktop.webp       1280w,
+          ./img/highlight/highlight-desktop-large.webp 1920w
+        "
+        sizes="100vw"
+      />
+      <source
+        media="(min-width: 768px)"
+        srcset="
+          ./img/highlight/highlight-tablet.webp        834w,
+          ./img/highlight/highlight-tablet-large.webp 1668w
+        "
+        sizes="max(100vw, 834px)"
+      />
+      <img
+        class="highlight-image"
+        src="./img/highlight/highlight-mobile.webp"
+        srcset="
+          ./img/highlight/highlight-mobile.webp       375w,
+          ./img/highlight/highlight-mobile-large.webp 750w
+        "
+        sizes="max(100vw, 375px)"
+        alt=""
+        loading="lazy"
+      />
+    </picture>
+    <!-- Для браузерів без WebGL: запис сцени разом із затемненням -->
+    <video
+      class="scene-recording"
+      preload="none"
+      muted
+      loop
+      playsinline
+      aria-hidden="true"
+    >
+      <source
+        media="(min-width: 1536px)"
+        src="./img/highlight/highlight-live-wide.mp4"
+      />
+      <source
+        media="(min-width: 1280px)"
+        src="./img/highlight/highlight-live-desktop.mp4"
+      />
+      <source
+        media="(min-width: 768px)"
+        src="./img/highlight/highlight-live-tablet.mp4"
+      />
+      <source src="./img/highlight/highlight-live-mobile.mp4" />
+    </video>
+  </div>
   <div class="container highlight-container">
     <div class="highlight-info">
       <a

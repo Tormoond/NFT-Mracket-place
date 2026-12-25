@@ -1,5 +1,5 @@
 /*
- * Спільна частина шейдерів преміальних карток. Світи (premium-world-*.js)
+ * Спільна частина шейдерів живих картин. Світи (premium-world-*.js)
  * дописують у ці шаблони лише те, що робить картину особливою. Координати
  * всюди в пікселях картини (660×590), вісь y дивиться вниз.
  */
@@ -9,6 +9,7 @@ const shared = /* glsl */ `
   uniform float uWake; // 0 — нерухоме фото, 1 — сцена ожила
   uniform vec2 uView; // куди дивиться глядач, приблизно від -1 до 1
   uniform vec2 uCursor; // курсор у пікселях картини
+  uniform float uPixel; // скільки пікселів картини в одному екранному
 
   const float PI = 3.14159265;
 
@@ -50,11 +51,13 @@ const toPhoto = /* glsl */ `
 
 const sharedFragment = /* glsl */ `
   ${shared}
+  uniform vec2 uSize; // розмір полотна, px
   uniform vec2 uCenter; // центр картини на полотні, px
   uniform vec2 uFrame; // половина ширини й висоти рамки, px
   uniform vec4 uCorner; // верхні кути рамки, px: лівий xy, правий zw
   uniform float uCut; // 1 — кути зрізані навскіс, 0 — заокруглені
-  uniform float uFade; // смуга біля краю полотна, де все зникає, px
+  uniform vec4 uBleed; // полотно за рамкою: ліворуч, унизу, праворуч, угорі, px
+  uniform vec4 uShade; // колір і прозорість тла рамки
   uniform float uLod; // котру зі зменшених копій картини брати
 
   // Рамка картини: усе за нею прозоре
@@ -71,14 +74,15 @@ const sharedFragment = /* glsl */ `
 
   // Для того, що вилітає за рамку: зникає лише біля краю полотна
   float openMask() {
-    vec2 border = uCenter - abs(gl_FragCoord.xy - uCenter);
-    return smoothstep(0.0, uFade, min(border.x, border.y));
+    vec4 border = vec4(gl_FragCoord.xy, uSize - gl_FragCoord.xy);
+    vec4 open = smoothstep(vec4(0.0), max(uBleed * 0.6, 0.01), border);
+    return min(min(open.x, open.y), min(open.z, open.w));
   }
 
   // Відстань від рамки назовні: 0 — на рамці, 1 — на краю полотна
   float outside() {
     vec2 gap = max(abs(gl_FragCoord.xy - uCenter) - uFrame, 0.0);
-    return length(gap) / (uCenter.x - uFrame.x);
+    return length(gap) / max(uBleed.x, 1.0);
   }
 
   // Бікубічна вибірка: повільний рух не розмиває картину
@@ -105,6 +109,11 @@ const sharedFragment = /* glsl */ `
     color.a = clamp(color.a, 0.0, 1.0);
     color.rgb = clamp(color.rgb, 0.0, color.a);
     return color;
+  }
+
+  // Наскільки рух камери зсуває те, що стоїть на глибині depth
+  vec2 lag(float depth) {
+    return vec2(105.0, 62.0) * uView * depth / (825.0 - depth);
   }
 
   float glow(vec2 offset, float size) {
@@ -167,9 +176,34 @@ export const createLayerFragment = ({
     return sharp(uMap, toUv(point));
   }
 
-  // За бічними краями картини обрій-дуга хилиться далі, а не йде знову вгору
+  // Рівень, на якому картинка шару така сама завбільшки, як картина
+  float ownLevel() {
+    return log2(float(textureSize(uMap, 0).x) / (uArea.z - uArea.x));
+  }
+
+  // Розмита картина: рівень 1 удвічі мутніший за неї, 2 — учетверо. Від
+  // розміру картинки не залежить
+  vec4 blur(vec2 point, float level) {
+    return textureLod(uMap, toUv(point), level + ownLevel());
+  }
+
+  // Те саме, але відносно того, що видно: на маленькій картці картина й сама
+  // мутніша, тож розмиття там ширше
+  vec4 haze(vec2 point, float level) {
+    return textureLod(uMap, toUv(point), level + max(uLod, ownLevel()));
+  }
+
+  // 1 — у межах текстури шару, 0 — за ними, де видно лише її віддзеркалення
+  float within(vec2 point) {
+    vec2 uv = toUv(point);
+    vec2 inside = step(0.0, uv) * step(uv, vec2(1.0));
+    return inside.x * inside.y;
+  }
+
+  // За бічними краями шару обрій-дуга хилиться далі, а не йде знову вгору
   vec2 extend(vec2 point, float bend) {
-    float inside = 660.0 - abs(mod(point.x, 1320.0) - 660.0);
+    float wide = uArea.z - uArea.x;
+    float inside = uArea.z - abs(mod(point.x - uArea.x, 2.0 * wide) - wide);
     float drop = pow(point.x - 330.0, 2.0) - pow(inside - 330.0, 2.0);
     return vec2(point.x, point.y - drop * bend);
   }
@@ -177,7 +211,7 @@ export const createLayerFragment = ({
   // Дрібні яскраві вогники блимають, а великі світлі плями — ні. Лише для
   // суцільних шарів: край вирізаного предмета теж здався б вогником.
   float twinkle(vec2 point, vec4 color) {
-    vec3 around = textureLod(uMap, toUv(point), uLod + 3.5).rgb;
+    vec3 around = haze(point, 3.5).rgb;
     float detail = dot(color.rgb - around, vec3(0.4));
     vec2 cell = floor(point / 6.0);
     float beat = sin(uTime * (1.5 + 4.0 * hash(cell)) + hash(cell + 9.1) * 40.0);

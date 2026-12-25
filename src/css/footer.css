@@ -93,3 +93,24 @@
     max-width: 300px;
   }
 }
+
+/* Телефон і планшет: усе по центру */
+@media (max-width: 1279px) {
+  .footer {
+    text-align: center;
+  }
+
+  .footer-about,
+  .footer-explore {
+    align-items: center;
+  }
+
+  .footer .social-list {
+    justify-content: center;
+    margin-left: 0;
+  }
+
+  .footer-form .subscribe-row {
+    margin-inline: auto;
+  }
+}

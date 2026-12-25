@@ -28,6 +28,7 @@
 
 .categories-cover {
   position: relative;
+  isolation: isolate;
   display: block;
   aspect-ratio: 148 / 142;
 }
@@ -41,6 +42,7 @@
 .categories-icon {
   position: absolute;
   inset: 0;
+  z-index: 1;
   width: 80px;
   height: 80px;
   margin: auto;
@@ -72,5 +74,11 @@
   .categories-name {
     padding: 20px 30px 25px;
     font-size: 22px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .categories-name {
+    text-align: center;
   }
 }

@@ -181,3 +181,11 @@
     height: 60px;
   }
 }
+
+@media (max-width: 1279px) {
+  .rankings-section .page-title,
+  .rankings-text {
+    text-align: center;
+    text-wrap: balance;
+  }
+}

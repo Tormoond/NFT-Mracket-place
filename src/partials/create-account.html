@@ -1,19 +1,45 @@
 <section class="split-section js-create-account" id="create-account">
-  <picture class="split-cover">
-    <source
-      media="(min-width: 768px)"
-      srcset="./img/create-account/create-account-desktop-dawn.webp"
-    />
-    <img
-      class="split-image"
-      src="./img/create-account/create-account-mobile-dawn.webp"
-      alt=""
-      width="750"
-      height="464"
-      fetchpriority="high"
-    />
-  </picture>
-  <div class="split-content">
+  <div class="split-cover js-premium-cover" data-scene="create-account">
+    <picture>
+      <source
+        media="(min-width: 768px)"
+        srcset="
+          ./img/create-account/create-account-desktop-dawn.webp        610w,
+          ./img/create-account/create-account-desktop-dawn-large.webp 1220w
+        "
+        sizes="max(48vw, 95vh)"
+      />
+      <img
+        class="split-image scene-photo"
+        src="./img/create-account/create-account-mobile-dawn.webp"
+        srcset="
+          ./img/create-account/create-account-mobile-dawn.webp        750w,
+          ./img/create-account/create-account-mobile-dawn-large.webp 1500w
+        "
+        sizes="max(100vw, 375px)"
+        alt=""
+        width="750"
+        height="464"
+        fetchpriority="high"
+      />
+    </picture>
+    <!-- Для браузерів без WebGL: запис сцени -->
+    <video
+      class="scene-recording"
+      preload="none"
+      muted
+      loop
+      playsinline
+      aria-hidden="true"
+    >
+      <source
+        media="(min-width: 768px)"
+        src="./img/create-account/create-account-live-desktop.mp4"
+      />
+      <source src="./img/create-account/create-account-live-mobile.mp4" />
+    </video>
+  </div>
+  <div class="split-content create-account-content">
     <div class="js-signup">
       <h1 class="split-title">Create Account</h1>
       <p class="split-text lead">

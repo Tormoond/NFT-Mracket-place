@@ -38,8 +38,27 @@
   margin-top: 15px;
 }
 
+/* Праворуч від картини текст і поля стоять посередині */
+@media (min-width: 768px) {
+  .create-account-content {
+    place-self: center;
+    padding-inline: 40px;
+    text-align: center;
+  }
+
+  .create-account-content .split-buttons {
+    margin-inline: auto;
+  }
+
+  /* Підказка про помилку лишається біля свого поля */
+  .create-account-content .field-error {
+    text-align: left;
+  }
+}
+
 @media (min-width: 1280px) {
   .create-account-form {
     max-width: 330px;
+    margin-inline: auto;
   }
 }

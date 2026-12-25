@@ -27,5 +27,7 @@ import './js/hero-animation';
 import './js/hero-cover-animation';
 import './js/hero-scene-animation';
 import './js/premium-animation';
+import './js/live-animation';
+import './js/categories-animation';
 import './js/how-it-works-animation';
 import './js/reveal-animation';

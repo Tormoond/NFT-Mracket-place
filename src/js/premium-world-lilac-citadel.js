@@ -14,18 +14,43 @@ export const images = {
     .href,
 };
 
+export const detail = 2; // пікселів картинки на один піксель картини
+
 const CASTLE_Z = -130;
 const SPIRE = [371, 186];
-const MOONS_AREA = [65, 0, 640, 144];
 
-/** Місяці розрізано на окремі шматки, щоб кожен плив сам. */
+/*
+ * Кожен місяць пливе сам, тож на картинці вони лежать окремо: at — де саме,
+ * box — де місяць на картині. Верхні домальовано й над її краєм: рух його
+ * відкриває.
+ */
+const MOONS_SIZE = [366, 124];
 const MOONS = [
-  { box: [250, -24, 350, 74], z: -400, sway: [7, 5], pace: 0.31 },
-  { box: [490, -24, 592, 72], z: -430, sway: [8, 4], pace: 0.27 },
-  { box: [592, 40, 640, 92], z: -380, sway: [9, 7], pace: 0.4 },
-  { box: [246, 94, 280, 144], z: -360, sway: [10, 8], pace: 0.46 },
-  { box: [480, 118, 506, 144], z: -340, sway: [13, 9], pace: 0.52 },
+  { box: [242, -40, 366, 84], at: [0, 0], z: -400, sway: [7, 5], pace: 0.31 },
+  { box: [482, -40, 614, 80], at: [126, 0], z: -430, sway: [8, 4], pace: 0.27 },
+  { box: [587, 39, 649, 101], at: [260, 0], z: -380, sway: [9, 7], pace: 0.4 },
+  {
+    box: [242, 90, 282, 136],
+    at: [260, 64],
+    z: -360,
+    sway: [10, 8],
+    pace: 0.46,
+  },
+  {
+    box: [472, 114, 514, 154],
+    at: [324, 0],
+    z: -340,
+    sway: [13, 9],
+    pace: 0.52,
+  },
+  { box: [62, -20, 94, 18], at: [324, 44], z: -440, sway: [6, 4], pace: 0.36 },
 ];
+
+/** Де лежить уся картинка, коли місяць на своєму місці. */
+const getMoonsArea = ({ box, at }) => {
+  const [left, top] = [box[0] - at[0], box[1] - at[1]];
+  return [left, top, left + MOONS_SIZE[0], top + MOONS_SIZE[1]];
+};
 
 const skyFragment = {
   head: /* glsl */ `
@@ -63,12 +88,16 @@ const skyFragment = {
 };
 
 const moonFragment = {
-  head: 'uniform float uBloom;',
+  head: /* glsl */ `
+    uniform float uBloom;
+    uniform float uPhase; // у кожного місяця своя
+  `,
   body: /* glsl */ `
     color = layer(point);
     // Серпи теплішають, коли до них доходить світло фортеці
     float crescent = smoothstep(0.62, 0.85, color.r);
-    color.rgb += vec3(1.0, 0.72, 0.5) * crescent * color.a * (0.14 * sin(uTime * 0.8 + point.x) + uBloom * 0.7) * uWake;
+    float warmth = 0.08 * sin(uTime * 0.8 + uPhase) + uBloom * 0.35;
+    color.rgb += vec3(1.0, 0.72, 0.5) * crescent * color.a * warmth * uWake;
     color.rgb = min(color.rgb, vec3(color.a));
   `,
 };
@@ -98,7 +127,7 @@ const castleFragment = {
     vec2 cell = floor(point / size);
     vec2 middle = (cell + 0.5) * size;
     float random = hash(cell + 3.7);
-    float inside = smoothstep(0.985, 1.0, textureLod(uMap, toUv(middle), 3.4).a);
+    float inside = smoothstep(0.985, 1.0, blur(middle, 3.4).a);
     float isOwn = step(24.0, length((middle - vec2(370.0, 449.0)) * vec2(1.0, 0.8)));
     float late = smoothstep(front - 6.0, front + 26.0, middle.y + random * 30.0) * step(0.001, uClimb);
     float stay = smoothstep(random - 0.1, random + 0.1, uLit * 1.2);
@@ -110,7 +139,7 @@ const castleFragment = {
     color.rgb += (tone * shape * 0.8 + vec3(0.72, 0.4, 1.0) * glow(gap * vec2(1.0, 0.75), 7.0) * 0.26) * light * color.a;
 
     // Саме світло, що піднімається, вихоплює край стін
-    float body = textureLod(uMap, toUv(point), 2.2).a;
+    float body = blur(point, 2.2).a;
     float rim = color.a * (1.0 - smoothstep(0.55, 1.0, body));
     float band = (point.y - front) / 34.0;
     float climb = exp(-band * band) * step(0.001, uClimb) * step(uClimb, 0.999);
@@ -262,13 +291,13 @@ export const createWorld = stage => {
     uniforms: own,
     fragment: skyFragment,
   });
-  const moons = MOONS.map(({ box, z }) =>
+  const moons = MOONS.map((moon, index) =>
     addLayer({
       image: 'moons',
-      area: MOONS_AREA,
-      bounds: box,
-      z,
-      uniforms: own,
+      area: getMoonsArea(moon),
+      bounds: moon.box,
+      z: moon.z,
+      uniforms: { ...own, uPhase: { value: index * 2.1 } },
       fragment: moonFragment,
     })
   );

@@ -88,11 +88,31 @@
   background-color: var(--cards-color);
 }
 
+.nft-card-cover,
+.collection-card-cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius);
+}
+
+.nft-card-cover {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
 .nft-card-image {
   width: 100%;
   aspect-ratio: 315 / 238;
   object-fit: cover;
-  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+/* Полотно живої сцени лежить під фото, а фото над ним гасне */
+.live-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
 }
 
 .nft-card-body {

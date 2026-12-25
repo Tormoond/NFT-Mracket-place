@@ -38,6 +38,7 @@ const DEPTH = {
 const MOON_CENTER = [257.2, 149.8];
 const ASTRONAUT_CENTER = [250, 262];
 
+const LOOP_TIME = 7; // секунд: стільки триває цикл кожної картки
 const MAX_PIXEL_RATIO = 2;
 const PETALS = window.matchMedia('(min-width: 768px)').matches ? 90 : 48;
 const PETAL_COLORS = ['#f7e3b0', '#f0b455', '#ff8a4a', '#d8473c', '#e67f92'];
@@ -257,9 +258,9 @@ const createScene = textures => {
 };
 
 /** Коливання від -1 до 1, що починається плавно, з нуля. */
-const swing = (target, property, duration) =>
+const swing = (target, property, duration, delay = 0) =>
   gsap
-    .timeline()
+    .timeline({ delay })
     .to(target, { [property]: 1, duration: duration / 2, ease: 'sine.out' })
     .to(target, {
       [property]: -1,
@@ -271,10 +272,10 @@ const swing = (target, property, duration) =>
 
 /**
  * Замінює фото в hero на живу сцену.
- * @param {HTMLElement} coverRef рамка фото
+ * @param {HTMLElement} coverRef рамка фото: у hero або на сторінці роботи
  */
 export const startHeroScene = async coverRef => {
-  const heroRef = coverRef.closest('.js-hero');
+  const heroRef = coverRef.closest('.js-hero') ?? coverRef;
   const canvasRef = document.createElement('canvas');
   canvasRef.className = 'hero-scene';
   canvasRef.setAttribute('aria-hidden', 'true');
@@ -383,17 +384,23 @@ export const startHeroScene = async coverRef => {
       );
 
   const startLoops = () => {
-    swing(float, 'y', 3.4);
-    swing(float, 'x', 5.1);
-    swing(float, 'roll', 4.3);
-    swing(float, 'moon', 6.2);
-    swing(state, 'breath', 2.9);
-    swing(view, 'idleX', 7.3);
-    swing(view, 'idleY', 5.7);
+    // Туди й назад — рівно за один цикл
+    swing(float, 'y', LOOP_TIME / 2);
+    swing(float, 'x', LOOP_TIME / 2, 1.1);
+    swing(float, 'roll', LOOP_TIME / 2, 0.6);
+    swing(float, 'moon', LOOP_TIME / 2, 1.7);
+    swing(state, 'breath', LOOP_TIME / 4);
+    swing(view, 'idleX', LOOP_TIME / 2, 0.9);
+    swing(view, 'idleY', LOOP_TIME / 4);
 
     const comet = uniforms.uComet.value;
     gsap
-      .timeline({ delay: 5, repeat: -1, repeatDelay: 7, repeatRefresh: true })
+      .timeline({
+        delay: 5,
+        repeat: -1,
+        repeatDelay: LOOP_TIME - 1.3,
+        repeatRefresh: true,
+      })
       .set(comet, { x: 'random(190, 520)', y: 'random(-10, 50)', z: 0 })
       .to(comet, { x: '-=230', y: '+=104.6', duration: 1.3, ease: 'none' })
       .to(comet, { z: 1, duration: 0.35 }, '<')

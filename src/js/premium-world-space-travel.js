@@ -20,6 +20,8 @@ export const images = {
   ).href,
 };
 
+export const detail = 2; // пікселів картинки на один піксель картини
+
 const PLANET_Z = -250;
 const ROCKET = [361, 98];
 const FLIGHT_TIME = 1.9; // секунд від старту до зникнення за рамкою
@@ -39,7 +41,7 @@ const planetFragment = {
   head: 'uniform float uThrust;',
   body: /* glsl */ `
     // Хмари перетікають лише всередині, тому обрис планети не тремтить
-    float inside = smoothstep(0.86, 1.0, textureLod(uMap, toUv(point), uLod + 4.0).a);
+    float inside = smoothstep(0.86, 1.0, haze(point, 4.0).a);
     vec2 drift = vec2(billow(point / 380.0, uTime * 0.014), billow(point / 380.0 + 0.41, uTime * 0.014));
     point = extend(point, 0.00035);
     color = layer(point + (drift - 0.5) * 26.0 * inside * uWake);
@@ -249,10 +251,10 @@ const astronautFragment = {
   head: 'uniform float uThrust;',
   body: /* glsl */ `
     // Середина тіла ближча за краї: під нахил вона зсувається більше
-    float depth = textureLod(uMap, toUv(point), 4.0).a;
+    float depth = blur(point, 4.0).a;
     vec2 place = point + uView * vec2(7.0, 4.0) * depth;
     color = layer(place);
-    float body = textureLod(uMap, toUv(place + vec2(0.0, -4.0)), 2.6).a;
+    float body = blur(place + vec2(0.0, -4.0), 2.6).a;
     float edge = color.a * (1.0 - smoothstep(0.45, 0.95, body)) * smoothstep(330.0, 230.0, point.y);
     vec3 light = mix(vec3(0.4, 0.85, 0.9) * 0.3, vec3(1.0, 0.62, 0.3), min(uThrust, 1.0));
     color.rgb += light * edge * 0.6 * uWake;
@@ -401,7 +403,7 @@ export const createWorld = stage => {
         .fromTo(
           own.uPad,
           { value: 0 },
-          { value: 5.6, duration: 5.6, ease: 'none' },
+          { value: 5, duration: 5, ease: 'none' },
           0
         )
         .to(own.uThrust, { value: 0.5, duration: 0.5, ease: 'power2.in' }, 0)
@@ -422,14 +424,14 @@ export const createWorld = stage => {
         .to(own.uWarp, { value: 1, duration: 1.1, ease: 'power2.in' }, 0.9)
         .to(own.uWarp, { value: 0, duration: 1.4, ease: 'power2.inOut' }, 2.4)
         // Повертається повільніше, гальмуючи двигуном
-        .to(own.uThrust, { value: 0.75, duration: 0.1 }, 5.4)
-        .to(state, { path: 0, duration: 2.6, ease: 'power2.out' }, 5.6)
+        .to(own.uThrust, { value: 0.75, duration: 0.1 }, 3.4)
+        .to(state, { path: 0, duration: 2.6, ease: 'power2.out' }, 3.6)
         .fromTo(
           own.uPad,
           { value: 0 },
           { value: 4, duration: 4, ease: 'none', immediateRender: false },
-          7.1
+          5.1
         )
-        .to(own.uThrust, { value: 0, duration: 0.7, ease: 'power2.in' }, 7.6),
+        .to(own.uThrust, { value: 0, duration: 0.7, ease: 'power2.in' }, 5.6),
   };
 };

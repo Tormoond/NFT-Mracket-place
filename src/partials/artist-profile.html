@@ -2,11 +2,20 @@
   <picture>
     <source
       media="(min-width: 768px)"
-      srcset="./img/artist/artist-desktop-banner-dawn.webp"
+      srcset="
+        ./img/artist/artist-desktop-banner-dawn.webp       1280w,
+        ./img/artist/artist-desktop-banner-dawn-large.webp 2560w
+      "
+      sizes="max(100vw, 1280px)"
     />
     <img
       class="artist-banner"
       src="./img/artist/artist-mobile-banner-dawn.webp"
+      srcset="
+        ./img/artist/artist-mobile-banner-dawn.webp        750w,
+        ./img/artist/artist-mobile-banner-dawn-large.webp 1500w
+      "
+      sizes="max(100vw, 375px)"
       alt=""
       width="750"
       height="500"

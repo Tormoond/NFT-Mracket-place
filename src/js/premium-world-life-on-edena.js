@@ -17,6 +17,8 @@ export const images = {
   boy: new URL('../img/premium/life-on-edena-boy.webp', import.meta.url).href,
 };
 
+export const detail = 2; // пікселів картинки на один піксель картини
+
 const FLYERS_AREA = [44, 212, 651, 503];
 const CLOUDS_Z = -190;
 

@@ -13,7 +13,10 @@
     "vite": "^4.5.2"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@react-three/fiber": "^9.8.2",
     "gsap": "^3.15.1",
+    "react": "^19.3.1",
     "three": "^0.187.0",
     "vite-plugin-full-reload": "^1.0.5",
     "vite-plugin-html-inject": "^1.0.1"

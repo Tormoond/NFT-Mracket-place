@@ -287,3 +287,19 @@
 .premium-lilac-citadel .premium-button {
   border-radius: 30px 30px 10px 10px;
 }
+
+@media (max-width: 1279px) {
+  .premium-section {
+    text-align: center;
+  }
+
+  .premium-card {
+    text-align: left;
+  }
+
+  .premium-number,
+  .premium-prices,
+  .premium-tags {
+    justify-content: center;
+  }
+}

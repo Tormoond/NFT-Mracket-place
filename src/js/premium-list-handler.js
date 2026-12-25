@@ -8,13 +8,19 @@ const HOME_IDS = ['cryptocity', 'space-travel', 'violet-descent'];
 // Ширина картки на сторінці: як у hero
 const WIDE_SIZES =
   '(min-width: 1280px) 510px, (min-width: 768px) 42vw, calc(100vw - 60px)';
+// Третя картка на головній: на планшеті вона на весь ряд (discover.css)
+const ROW_SIZES = '(min-width: 1100px) 330px, calc(100vw - 60px)';
 
 const homeListRef = document.querySelector('.js-discover-list');
 const listRef = document.querySelector('.js-premium-list');
 
 const createHomeItem = (nft, order) => `
   <li class="premium-item premium-${nft.id}">
-    ${createPremiumCard(nft, { order, hasPrices: true })}
+    ${createPremiumCard(nft, {
+      order,
+      hasPrices: true,
+      sizes: order === 2 ? ROW_SIZES : undefined,
+    })}
   </li>`;
 
 const padNumber = value => String(value).padStart(2, '0');

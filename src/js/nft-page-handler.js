@@ -1,32 +1,77 @@
 import { createArtistLink, createNftCard } from './cards';
 import { startCountdown } from './countdown-handler';
-import { findNft, getCreatedBy } from './data';
+import { findNft, getCreatedBy, premium } from './data';
 import { formatDate, formatEth, formatWeth } from './format';
-import { getNftImage, getSmallNftImage, getWideImage } from './images';
+import {
+  getLargeNftImage,
+  getNftImage,
+  getNftSrcset,
+  getSmallNftImage,
+  getWideImage,
+} from './images';
+import { startLiveCover } from './nft-cover-animation';
 import { showNotFound } from './not-found';
 import { getHighestBid, getState, onStateChange, setState } from './storage';
 import { showToast } from './toast';
 
+// Обкладинка 660×590 на всю ширину, але не вища, ніж дозволяє nft-details.css
+const COVER_SIZES =
+  '(min-width: 1280px) 627px, (min-width: 768px) 470px, min(100vw, 78vh)';
+
 const nftPageRef = document.querySelector('.js-nft-page');
+
+/** Який рушій оживляє обкладинку: той самий, що й картку цієї роботи. */
+const getSceneHook = id => {
+  if (id === 'space-walking') return 'js-hero-cover';
+  if (premium.some(({ nftId }) => nftId === id)) return 'js-premium-cover';
+  return 'js-nft-live-cover';
+};
+
+/*
+ * Живе полотно лягає під фото .scene-photo, тож рамка збігається з самою
+ * роботою. На елемент із data-nft під час переходу прилітає картинка з картки.
+ */
+const createCover = ({ id, title }) => {
+  const image = getNftImage(id);
+  const smallImage = getSmallNftImage(id);
+  const srcset = getNftSrcset(id);
+  const wideImage = getWideImage(id);
+  const wideSrcset =
+    wideImage && `${wideImage[0]} 1280w, ${wideImage[1]} 1920w`;
+  // Доки велике фото вантажиться, на його місці мале: воно вже було в картці
+  const placeholder = `style="background-image: url('${smallImage}')"`;
+  const art = `
+    <div class="nft-cover-art nft-cover-${id} ${getSceneHook(
+    id
+  )}" data-nft="${id}">
+      <img class="nft-cover-image scene-photo" src="${image}" srcset="${srcset}" sizes="${COVER_SIZES}" alt="${title}" fetchpriority="high" ${placeholder} />
+    </div>`;
+  const wide = alt => `
+    <picture class="nft-cover-photo scene-photo">
+      <source media="(max-width: 767px)" srcset="${srcset}" sizes="100vw" />
+      <img class="nft-cover-image" src="${wideImage[0]}" srcset="${wideSrcset}" sizes="max(100vw, 1280px)" alt="${alt}" fetchpriority="high" ${placeholder} />
+    </picture>`;
+
+  if (id === 'magic-mushroom-0324') {
+    return `
+      <div class="nft-cover-wide nft-cover-magic-mushroom js-premium-cover" data-nft="${id}" data-scene="magic-mushroom-cover">
+        ${wide(title)}
+      </div>`;
+  }
+  // Широке фото — та сама робота, домальована обабіч: жива лише середина
+  if (wideImage) {
+    return `<div class="nft-cover-wide" data-nft="${id}">${wide(
+      ''
+    )}${art}</div>`;
+  }
+  return `<img class="nft-cover-backdrop" src="${smallImage}" alt="" />${art}`;
+};
 
 const renderNft = nft => {
   const find = selector => nftPageRef.querySelector(selector);
-  const image = getNftImage(nft.id);
-  const smallImage = getSmallNftImage(nft.id);
-  const wideImage = getWideImage(nft.id);
-  // Доки велике фото вантажиться, на його місці мале: воно вже було в картці
-  const coverAttributes = `
-    data-nft="${nft.id}" alt="${nft.title}" fetchpriority="high"
-    style="background-image: url('${smallImage}')"`;
 
   document.title = `${nft.title} | NFT Marketplace`;
-  find('.js-nft-cover').innerHTML = wideImage
-    ? `<picture>
-         <source media="(max-width: 767px)" srcset="${image}" />
-         <img class="nft-cover-wide" src="${wideImage}" ${coverAttributes} />
-       </picture>`
-    : `<img class="nft-cover-backdrop" src="${smallImage}" alt="" />
-       <img class="nft-cover-art" src="${image}" ${coverAttributes} />`;
+  find('.js-nft-cover').innerHTML = createCover(nft);
   find('.js-nft-title').textContent = nft.title;
   find('.js-nft-date').textContent = `Minted on ${formatDate(nft.mintedOn)}`;
   find('.js-nft-artist').innerHTML = createArtistLink(
@@ -34,7 +79,7 @@ const renderNft = nft => {
     'artist-link-sans artist-link-large'
   );
   find('.js-nft-description').textContent = nft.description;
-  find('.js-nft-original').href = image;
+  find('.js-nft-original').href = getLargeNftImage(nft.id);
   find('.js-nft-price').textContent = formatEth(nft.price);
   find('.js-nft-tags').innerHTML = nft.tags
     .map(
@@ -119,6 +164,8 @@ if (nftPageRef) {
   const nft = findNft(new URLSearchParams(window.location.search).get('id'));
   if (nft) {
     renderNft(nft);
+    const liveCoverRef = nftPageRef.querySelector('.js-nft-live-cover');
+    if (liveCoverRef) startLiveCover(liveCoverRef);
     initBidDialog(nft);
     startCountdown(nft.id);
   } else {

@@ -59,33 +59,6 @@
   aspect-ratio: 315 / 238;
   object-fit: cover;
   border-radius: inherit;
-  transition: opacity 600ms ease;
-}
-
-/* Полотно більше за фото: те, що ближче до глядача, вилітає за рамку */
-.premium-scene {
-  --bleed: 40px;
-  position: absolute;
-  top: calc(var(--bleed) * -1);
-  left: calc(var(--bleed) * -1);
-  z-index: -1;
-  width: calc(100% + var(--bleed) * 2);
-  height: calc(100% + var(--bleed) * 2);
-  pointer-events: none;
-}
-
-.premium-cover.is-live .premium-image {
-  opacity: 0;
-}
-
-.premium-cover:not(.is-live) .premium-scene {
-  visibility: hidden;
-}
-
-@media print {
-  .premium-cover.is-live .premium-image {
-    opacity: 1;
-  }
 }
 
 .premium-card-body {
@@ -116,21 +89,6 @@
 
   .premium-card-body {
     padding: 20px 30px 25px;
-  }
-}
-
-/* Немає ні WebGL, ні запису сцени: фото повільно наближається */
-.premium-cover.is-drifting {
-  overflow: hidden;
-}
-
-.premium-cover.is-drifting .premium-image {
-  animation: premium-drift 14s ease-in-out infinite alternate;
-}
-
-@keyframes premium-drift {
-  to {
-    transform: scale(1.12) translate(-6px, 6px);
   }
 }
 

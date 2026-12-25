@@ -17,6 +17,8 @@ export const images = {
   kid: new URL('../img/premium/distant-galaxy-kid.webp', import.meta.url).href,
 };
 
+export const detail = 2; // пікселів картинки на один піксель картини
+
 const SHIP_Z = -170;
 const KID_X = 235;
 

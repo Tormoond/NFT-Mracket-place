@@ -1,23 +1,13 @@
 import { isMotionOn, watchMotion } from './motion';
 import { hasWebGL, playRecording } from './scene-recording';
 import { startTilt } from './tilt';
+import { waitForTransition } from './transition';
 
 const PRELOAD_MARGIN = '600px 0px';
 
 const coverRefs = [...document.querySelectorAll('.js-premium-cover')];
-const waitingRefs = new Set(); // картки біля екрана, яким час ожити
+const waitingRefs = new Set(); // картини біля екрана, яким час ожити
 let isStarting = false;
-
-/** Чекає кінця переходу між сторінками: запуск сцени важкий і смикав би його. */
-const waitForTransition = () =>
-  Promise.allSettled(
-    document.documentElement
-      .getAnimations({ subtree: true })
-      .filter(({ effect }) =>
-        effect.pseudoElement?.startsWith('::view-transition')
-      )
-      .map(({ finished }) => finished)
-  );
 
 const startRecording = coverRef =>
   playRecording(
@@ -26,7 +16,7 @@ const startRecording = coverRef =>
   );
 
 /*
- * Three.js і GSAP вантажимо після сторінки й лише тоді, коли картка вже
+ * Three.js і GSAP вантажимо після сторінки й лише тоді, коли картина вже
  * близько до екрана. Без WebGL замість сцени грає її запис.
  */
 const startScene = async coverRef => {
@@ -86,6 +76,6 @@ if (coverRefs.length) {
   );
   coverRefs.forEach(coverRef => {
     const cardRef = coverRef.closest('.js-premium-card');
-    startTilt(cardRef.parentElement, cardRef);
+    if (cardRef) startTilt(cardRef.parentElement, cardRef);
   });
 }

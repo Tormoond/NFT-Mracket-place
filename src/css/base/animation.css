@@ -19,27 +19,6 @@
   }
 }
 
-/* Запис сцени для браузерів без WebGL; показує його scene-recording.js */
-.scene-recording {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: inherit;
-  opacity: 0;
-  transition: opacity 600ms ease;
-  pointer-events: none;
-}
-
-.is-playing .scene-recording {
-  opacity: 1;
-}
-
-.is-still .scene-recording {
-  visibility: hidden;
-}
-
 /* Нахил картки за курсором; кути задає tilt.js */
 .is-tilting {
   transform: perspective(900px) rotateX(var(--tilt-x, 0deg))

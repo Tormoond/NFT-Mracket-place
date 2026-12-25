@@ -233,11 +233,11 @@ export const astronautFragment = /* glsl */ `
     vec2 uv = (vPhoto - vec2(176.0, 146.0)) / vec2(130.0, 206.0);
 
     // Розмита маска замінює карту глибини: середина тіла ближча за краї
-    float depth = textureLod(uMap, uv, 3.5).a;
+    float depth = textureLod(uMap, uv, 4.5).a;
     uv += uTurn * depth;
 
     vec4 color = sharp(uMap, uv);
-    float body = textureLod(uMap, uv + vec2(0.0, -0.012), 2.6).a;
+    float body = textureLod(uMap, uv + vec2(0.0, -0.012), 3.6).a;
     float edge = color.a * (1.0 - smoothstep(0.45, 0.95, body));
     // Світло місяця лягає лише на шолом і плечі
     edge *= smoothstep(285.0, 215.0, vPhoto.y);

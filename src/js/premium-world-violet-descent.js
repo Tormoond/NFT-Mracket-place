@@ -19,6 +19,8 @@ export const images = {
     .href,
 };
 
+export const detail = 2; // пікселів картинки на один піксель картини
+
 const SHIP_Z = -60;
 const SHIP = [336, 300];
 
@@ -229,9 +231,9 @@ const watcherFragment = {
     uniform float uFacing; // з якого боку від глядача корабель: 1 — праворуч
   `,
   body: /* glsl */ `
-    float depth = textureLod(uMap, toUv(point), 3.4).a;
+    float depth = blur(point, 3.4).a;
     color = layer(point + uView * vec2(5.0, 3.0) * depth);
-    float body = textureLod(uMap, toUv(point + vec2(uFacing * 5.0, 3.0)), 2.4).a;
+    float body = blur(point + vec2(uFacing * 5.0, 3.0), 2.4).a;
     float edge = color.a * (1.0 - smoothstep(0.35, 0.95, body));
     color.rgb += vec3(0.75, 0.45, 1.0) * edge * uThrust * 0.75;
     color.rgb = min(color.rgb, vec3(color.a));

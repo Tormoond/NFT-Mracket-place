@@ -4,6 +4,17 @@ const isSupported =
   'startViewTransition' in document &&
   CSS.supports('selector(:active-view-transition-type(list))');
 
+/** Чекає кінця переходу між сторінками: важка робота смикала б його. */
+export const waitForTransition = () =>
+  Promise.allSettled(
+    document
+      .getAnimations()
+      .filter(({ effect }) =>
+        effect.pseudoElement?.startsWith('::view-transition')
+      )
+      .map(({ finished }) => finished)
+  );
+
 /**
  * Оновлює список із плавним переходом: картки й рядки, що лишилися, перелітають
  * на нові місця. Вигляд описано в css/base/transition.css.

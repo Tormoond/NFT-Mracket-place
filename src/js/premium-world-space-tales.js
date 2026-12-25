@@ -20,6 +20,8 @@ export const images = {
     .href,
 };
 
+export const detail = 2; // пікселів картинки на один піксель картини
+
 const FRAMES = 12; // малюнків на секунду
 const MOON_Z = -380;
 const MOON = toScene(333, 66.5, MOON_Z);
@@ -86,15 +88,21 @@ const skyFragment = {
 };
 
 const moonFragment = {
-  head: comic,
+  head: /* glsl */ `
+    ${comic}
+    // Верх ореола зрізав край картини, тож беремо його знизу, віддзеркаленим
+    vec2 whole(vec2 point) {
+      return point.y < 0.0 ? vec2(point.x, 133.0 - point.y) : point;
+    }
+  `,
   body: /* glsl */ `
     vec2 offset = point - vec2(333.0, 66.5);
     float radius = length(offset);
     // Диск місяця повільно обертається, ореол пульсує кільцями
     float disc = smoothstep(68.0, 65.5, radius);
     float turn = uFrame12 * 0.008;
-    vec4 still = layer(point + redraw(point));
-    vec4 moved = layer(vec2(333.0, 66.5) + spin(turn) * offset);
+    vec4 still = layer(whole(point + redraw(point)));
+    vec4 moved = layer(whole(vec2(333.0, 66.5) + spin(turn) * offset));
     color = mix(still, moved, disc * step(radius, 66.0) * uWake);
     float halo = step(68.5, radius) * step(radius, 86.0);
     float beat = step(0.5, fract(radius / 18.0 - uFrame12 * 0.05));

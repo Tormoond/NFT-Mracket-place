@@ -16,6 +16,8 @@ export const images = {
   pod: new URL('../img/premium/cloud-city-pod.webp', import.meta.url).href,
 };
 
+export const detail = 2; // пікселів картинки на один піксель картини
+
 const MAIN_Z = -190;
 const CLOUDS_AREA = [0, 355, 660, 590];
 const POD_Z = -40;
@@ -287,7 +289,8 @@ const puffVertex = {
 
     float size = mix(42.0, 86.0, seed.w) * mix(0.75, 1.15, life) * (1.0 + uSurge * 0.25);
     vec2 inside = vec2(clamp(place.x, 12.0, 648.0), clamp(place.y, 440.0, 572.0));
-    vTone = textureLod(uMap, vec2(inside.x / 660.0, (inside.y - 355.0) / 235.0), 4.0).rgb;
+    float tone = 4.0 + log2(float(textureSize(uMap, 0).x) / 660.0);
+    vTone = textureLod(uMap, vec2(inside.x / 660.0, (inside.y - 355.0) / 235.0), tone).rgb;
     sprite(toScene(place, mix(-30.0, 210.0, seed.y)), vec2(size, size * 0.62), (seed.w - 0.5) * 0.7);
     vAlpha = smoothstep(0.0, 0.25, life) * smoothstep(1.0, 0.65, life) * 0.8 * uWake;
   `,

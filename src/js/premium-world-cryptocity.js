@@ -20,6 +20,8 @@ export const images = {
     .href,
 };
 
+export const detail = 2; // пікселів картинки на один піксель картини
+
 const CRYSTAL = { x: 347, y: 256, z: -110, width: 47, height: 74 };
 
 const skyFragment = {

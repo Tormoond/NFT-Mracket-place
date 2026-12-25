@@ -75,6 +75,20 @@ export default defineConfig(({ command }) => {
       [command === 'serve' ? 'global' : '_global']: {},
     },
     root: 'src',
+    // Живі картки написано на JSX
+    esbuild: { jsx: 'automatic' },
+    // Ці бібліотеки вантажаться не одразу. Якщо не назвати їх наперед,
+    // dev-сервер знайде їх посеред роботи й перезавантажить сторінку.
+    optimizeDeps: {
+      include: [
+        '@gsap/react',
+        '@react-three/fiber',
+        'gsap',
+        'react',
+        'react/jsx-dev-runtime',
+        'three',
+      ],
+    },
     server: {
       open: true,
     },
@@ -82,14 +96,16 @@ export default defineConfig(({ command }) => {
       sourcemap: true,
       // Дрібні картинки лишаємо файлами, а не вшиваємо в JS і CSS як base64
       assetsInlineLimit: 0,
-      // Three.js лежить в окремому файлі й вантажиться лише на головній
+      // Three.js і React лежать в окремих файлах і вантажаться, коли треба
       chunkSizeWarningLimit: 700,
       rollupOptions: {
         input: glob.sync('./src/*.html'),
         output: {
           manualChunks(id) {
+            // React потрібен лише живим карткам каталогу
+            const isShared = /node_modules\/(three|gsap)\//.test(id);
             if (id.includes('node_modules')) {
-              return 'vendor';
+              return isShared ? 'vendor' : 'react';
             }
           },
           entryFileNames: 'commonHelpers.js',

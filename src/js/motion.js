@@ -25,11 +25,15 @@ export const setMotion = isOn => {
   applyMotion(isOn);
 };
 
-/** Виконує action(isOn) одразу й після кожного перемикання. */
+/**
+ * Виконує action(isOn) одразу й після кожного перемикання.
+ * @returns {() => void} припиняє стежити
+ */
 export const watchMotion = action => {
   const run = () => action(isMotionOn());
   document.addEventListener('motionchange', run);
   run();
+  return () => document.removeEventListener('motionchange', run);
 };
 
 const syncMotion = () => {

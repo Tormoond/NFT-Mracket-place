@@ -1,13 +1,13 @@
 .nft-cover {
   position: relative;
+  container-type: size;
   /* Пропорції роботи: на телефоні вона займає всю ширину без смуг збоку */
   aspect-ratio: 660 / 590;
   max-height: 70vh;
   overflow: hidden;
 }
 
-.nft-cover-wide,
-.nft-cover-art,
+.nft-cover-image,
 .nft-cover-backdrop {
   width: 100%;
   height: 100%;
@@ -23,15 +23,44 @@
   transform: scale(1.15);
 }
 
-/* Рамка картинки збігається з самою роботою, щоб перехід між сторінками
-   приводив картку точно на її місце */
+/* Рамка збігається з самою роботою, щоб перехід між сторінками приводив картку
+   точно на її місце, а жива сцена (js/nft-page-handler.js) — на місце фото */
 .nft-cover-art {
+  --ratio: 660 / 590;
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  width: min(100cqw, 100cqh * var(--ratio));
+  aspect-ratio: var(--ratio);
+  margin: auto;
+  /* Такі ж кути вже вирізано в більшості файлів робіт */
+  border-radius: 6.06% 6.06% 0 0 / 6.78% 6.78% 0 0;
+}
+
+.nft-cover-art .nft-cover-image,
+.nft-cover-art .live-scene {
+  border-radius: inherit;
+}
+
+.nft-cover-space-walking {
+  --ratio: 496 / 391;
+  border-radius: 0;
+}
+
+.nft-cover-wide {
   position: relative;
-  width: auto;
-  aspect-ratio: auto 660 / 590;
-  margin: 0 auto;
-  background-size: contain;
-  object-fit: contain;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100%;
+}
+
+.nft-cover-wide .premium-scene {
+  --bleed: 0px;
+}
+
+.nft-cover-photo {
+  display: block;
+  height: 100%;
 }
 
 .nft-details-container {
@@ -120,10 +149,20 @@
   color: var(--on-accent);
 }
 
-/* У файлах робіт верхні кути вже закруглені — ховаємо їх за край екрана */
+/* На весь екран закруглені верхні кути зайві — ховаємо їх за край */
 @media (max-width: 767px) and (orientation: portrait) {
   .nft-cover-art {
     transform: scale(1.045);
+  }
+}
+
+/* Низ гриба переходить у тло сторінки: нижче жива картина вже закінчується */
+@media (max-width: 767px) {
+  .nft-cover-magic-mushroom::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 66%, var(--background) 91%);
   }
 }
 
@@ -132,6 +171,16 @@
     aspect-ratio: auto;
     max-height: none;
     height: 420px;
+  }
+
+  /* Широке фото має висоту 560px, як і сама робота посередині нього */
+  .nft-cover-wide .nft-cover-art {
+    inset: 50% auto auto 50%;
+    width: calc(max(100cqh, 100cqw * 560 / 1280) * var(--ratio));
+    margin: 0;
+    border-radius: 0;
+    transform: translate(-50%, -50%);
+    mask-image: linear-gradient(90deg, transparent, #000 9% 91%, transparent);
   }
 
   .nft-details-container {
@@ -164,5 +213,20 @@
 
   .nft-details-tag {
     padding: 12px 30px;
+  }
+}
+
+@media (max-width: 1279px) {
+  .nft-details-heading,
+  .nft-details-info {
+    text-align: center;
+  }
+
+  .nft-details-link {
+    margin-inline: auto;
+  }
+
+  .nft-details-tags {
+    justify-content: center;
   }
 }
