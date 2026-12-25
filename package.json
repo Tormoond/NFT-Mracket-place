@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build --base=/nft-marketplace/",
-    "preview": "vite preview --base=/nft-marketplace/"
+    "build": "vite build --base=/NFT-Mracket-place/",
+    "preview": "vite preview --base=/NFT-Mracket-place/"
   },
   "devDependencies": {
     "glob": "^8.1.0",
